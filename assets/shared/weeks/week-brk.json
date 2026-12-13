@@ -1,0 +1,45 @@
+{
+	"songs": [
+		[
+			"Garrulous",
+			"jackson",
+			[
+				27, 
+				198, 
+				255
+			]
+		],
+		[
+			"Tism",
+			"jackson",
+			[
+				27, 
+				198, 
+				255
+			]
+		],
+		[
+			"Record-Smasher",
+			"jackson",
+			[
+				27, 
+				198, 
+				255
+			]
+		]
+	],
+	"hiddenUntilUnlocked": false,
+	"hideFreeplay": false,
+	"weekBackground": "busStop",
+	"difficulties": "Normal",
+	"weekCharacters": [
+		"dad",
+		"bf",
+		"gf"
+	],
+	"storyName": "Gimme a B.R.K!!!",
+	"weekName": "Broken Record Kid's Week",
+	"hideStoryMode": false,
+	"weekBefore": "tutorial",
+	"startUnlocked": true
+}

@@ -1,0 +1,9 @@
+{
+	"idle_anim": "M Jackson Idle0",
+	"image": "Menu_Jackson",
+	"position": [250, 130],
+	"flipX": false,
+	"antialiasing": true,
+	"scale": 0.6,
+	"confirm_anim": "M Jackson Idle0"
+}

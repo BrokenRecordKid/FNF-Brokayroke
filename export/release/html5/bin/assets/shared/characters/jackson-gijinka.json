@@ -1,0 +1,88 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [0, 0],
+			"anim": "idle",
+			"fps": 24,
+			"name": "jackson idle0",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [0, 0],
+			"anim": "idle-1",
+			"fps": 24,
+			"name": "jackson idle0",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [135, 10],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "jackson left0",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [34, -22],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "jackson down0",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-46, 82],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "jackson up0",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-35, 4],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "jackson right0",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [51, 13],
+			"anim": "idle-2",
+			"fps": 24,
+			"name": "jackson cocky idle0",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [68, 46],
+			"anim": "idle-3",
+			"fps": 24,
+			"name": "jackson silly billy idle0",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [15, 15],
+			"anim": "hey",
+			"fps": 24,
+			"name": "jackson hey0",
+			"indices": []
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/jacksonGijinka_assets",
+	"position": [-110, 120],
+	"healthicon": "jackson-gijinka",
+	"flip_x": false,
+	"healthbar_colors": [27, 198, 255],
+	"camera_position": [0, 0],
+	"sing_duration": 4,
+	"scale": 1.1,
+	"winning_icon": true,
+	"_editor_isPlayer": false
+}

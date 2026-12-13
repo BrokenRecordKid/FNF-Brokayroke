@@ -1,0 +1,8 @@
+{
+	"antialiasing": true,
+	"confirm_anim": "M bf HEY0",
+	"idle_anim": "M BF Idle0",
+	"position": [75, 30],
+	"scale": 0.8,
+	"image": "Menu_BF_BRK"
+}

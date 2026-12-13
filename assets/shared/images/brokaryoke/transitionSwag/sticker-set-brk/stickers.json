@@ -1,0 +1,18 @@
+{
+  "name": "sticker-set-brk",
+  "artist": "Broken Record Kid",
+  "stickers": {
+    "jackson": ["jacksonSticker1", "jacksonSticker2", "jacksonSticker3"],
+    "snap": ["snapSticker1", "snapSticker2", "snapSticker3"],
+    "chop": ["chopSticker1", "chopSticker2", "chopSticker3"],
+    "stimpy": ["stimpySticker1", "stimpySticker2", "stimpySticker3"],
+    "ren": ["renSticker1", "renSticker2", "renSticker3"],
+    "chimera": ["chimeraSticker1", "chimeraSticker2", "chimeraSticker3"]
+  },
+  "stickerPacks": {
+    "jackson": ["jackson", "chimera"],
+    "whimsy": ["chop", "snap"],
+    "toons": ["ren", "stimpy"],
+    "all": ["jackson", "snap", "chop", "stimpy", "ren", "chimera"]
+  }
+}

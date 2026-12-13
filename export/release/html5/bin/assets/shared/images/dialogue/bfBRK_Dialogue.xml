@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="bfBRK_Dialogue.png">
+	<!-- Created with Adobe Flash Professional version 15.0.0.173 -->
+	<!-- http://www.adobe.com/products/flash.html -->
+	<SubTexture name="normal0000" x="0" y="0" width="421" height="435"/>
+	<SubTexture name="normal loop0000" x="441" y="0" width="404" height="452" frameX="-11" frameY="0" frameWidth="421" frameHeight="452"/>
+	<SubTexture name="normal loop0001" x="441" y="0" width="404" height="452" frameX="-11" frameY="0" frameWidth="421" frameHeight="452"/>
+	<SubTexture name="normal loop0002" x="0" y="472" width="421" height="434" frameX="0" frameY="-16" frameWidth="421" frameHeight="452"/>
+	<SubTexture name="normal loop0003" x="0" y="472" width="421" height="434" frameX="0" frameY="-16" frameWidth="421" frameHeight="452"/>
+</TextureAtlas>

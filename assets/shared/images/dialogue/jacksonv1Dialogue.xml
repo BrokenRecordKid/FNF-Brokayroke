@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="jacksonv1Dialogue.png">
+	<!-- Created with Adobe Flash Professional version 15.0.0.173 -->
+	<!-- http://www.adobe.com/products/flash.html -->
+	<SubTexture name="brk challenge0000" x="0" y="0" width="390" height="547"/>
+	<SubTexture name="brk challenge loop0000" x="410" y="0" width="374" height="556" frameX="0" frameY="0" frameWidth="390" frameHeight="556"/>
+	<SubTexture name="brk challenge loop0001" x="410" y="0" width="374" height="556" frameX="0" frameY="0" frameWidth="390" frameHeight="556"/>
+	<SubTexture name="brk challenge loop0002" x="804" y="0" width="384" height="550" frameX="0" frameY="-6" frameWidth="390" frameHeight="556"/>
+	<SubTexture name="brk challenge loop0003" x="804" y="0" width="384" height="550" frameX="0" frameY="-6" frameWidth="390" frameHeight="556"/>
+	<SubTexture name="brk challenge loop0004" x="0" y="0" width="390" height="547" frameX="0" frameY="-9" frameWidth="390" frameHeight="547"/>
+	<SubTexture name="brk challenge loop0005" x="0" y="0" width="390" height="547" frameX="0" frameY="-9" frameWidth="390" frameHeight="547"/>
+	<SubTexture name="brk mad0000" x="0" y="576" width="390" height="547" frameX="0" frameY="0" frameWidth="390" frameHeight="556"/>
+	<SubTexture name="brk mad loop0000" x="1208" y="0" width="374" height="556" frameX="0" frameY="0" frameWidth="390" frameHeight="556"/>
+	<SubTexture name="brk mad loop0001" x="1208" y="0" width="374" height="556" frameX="0" frameY="0" frameWidth="390" frameHeight="556"/>
+	<SubTexture name="brk mad loop0002" x="1602" y="0" width="384" height="550" frameX="0" frameY="-6" frameWidth="390" frameHeight="556"/>
+	<SubTexture name="brk mad loop0003" x="1602" y="0" width="384" height="550" frameX="0" frameY="-6" frameWidth="390" frameHeight="556"/>
+	<SubTexture name="brk mad loop0004" x="0" y="576" width="390" height="547" frameX="0" frameY="-9" frameWidth="390" frameHeight="556"/>
+	<SubTexture name="brk mad loop0005" x="0" y="576" width="390" height="547" frameX="0" frameY="-9" frameWidth="390" frameHeight="556"/>
+	<SubTexture name="brk sad0000" x="410" y="576" width="390" height="547"/>
+	<SubTexture name="brk sad loop0000" x="820" y="576" width="374" height="556" frameX="0" frameY="0" frameWidth="390" frameHeight="556"/>
+	<SubTexture name="brk sad loop0001" x="820" y="576" width="374" height="556" frameX="0" frameY="0" frameWidth="390" frameHeight="556"/>
+	<SubTexture name="brk sad loop0002" x="1214" y="576" width="384" height="550" frameX="0" frameY="-6" frameWidth="390" frameHeight="556"/>
+	<SubTexture name="brk sad loop0003" x="1214" y="576" width="384" height="550" frameX="0" frameY="-6" frameWidth="390" frameHeight="556"/>
+	<SubTexture name="brk sad loop0004" x="410" y="576" width="390" height="547" frameX="0" frameY="-9" frameWidth="390" frameHeight="547"/>
+	<SubTexture name="brk sad loop0005" x="410" y="576" width="390" height="547" frameX="0" frameY="-9" frameWidth="390" frameHeight="547"/>
+	<SubTexture name="brk sing0000" x="1618" y="576" width="397" height="547"/>
+	<SubTexture name="brk sing loop0000" x="0" y="1152" width="428" height="542" frameX="0" frameY="-5" frameWidth="428" frameHeight="547"/>
+	<SubTexture name="brk sing loop0001" x="0" y="1152" width="428" height="542" frameX="0" frameY="-5" frameWidth="428" frameHeight="547"/>
+	<SubTexture name="brk sing loop0002" x="448" y="1152" width="403" height="547" frameX="-17" frameY="0" frameWidth="428" frameHeight="547"/>
+	<SubTexture name="brk sing loop0003" x="448" y="1152" width="403" height="547" frameX="-17" frameY="0" frameWidth="428" frameHeight="547"/>
+	<SubTexture name="brk sing loop0004" x="1618" y="576" width="397" height="547" frameX="-21" frameY="0" frameWidth="397" frameHeight="547"/>
+	<SubTexture name="brk sing loop0005" x="1618" y="576" width="397" height="547" frameX="-21" frameY="0" frameWidth="397" frameHeight="547"/>
+	<SubTexture name="brk surprised0000" x="871" y="1152" width="390" height="547"/>
+	<SubTexture name="brk surprised loop0000" x="1281" y="1152" width="374" height="556" frameX="0" frameY="0" frameWidth="390" frameHeight="556"/>
+	<SubTexture name="brk surprised loop0001" x="1281" y="1152" width="374" height="556" frameX="0" frameY="0" frameWidth="390" frameHeight="556"/>
+	<SubTexture name="brk surprised loop0002" x="0" y="1728" width="384" height="550" frameX="0" frameY="-6" frameWidth="390" frameHeight="556"/>
+	<SubTexture name="brk surprised loop0003" x="0" y="1728" width="384" height="550" frameX="0" frameY="-6" frameWidth="390" frameHeight="556"/>
+	<SubTexture name="brk surprised loop0004" x="871" y="1152" width="390" height="547" frameX="0" frameY="-9" frameWidth="390" frameHeight="547"/>
+	<SubTexture name="brk surprised loop0005" x="871" y="1152" width="390" height="547" frameX="0" frameY="-9" frameWidth="390" frameHeight="547"/>
+	<SubTexture name="brk talk0000" x="404" y="1728" width="390" height="547"/>
+	<SubTexture name="brk talk loop0000" x="814" y="1728" width="374" height="556" frameX="0" frameY="0" frameWidth="390" frameHeight="556"/>
+	<SubTexture name="brk talk loop0001" x="814" y="1728" width="374" height="556" frameX="0" frameY="0" frameWidth="390" frameHeight="556"/>
+	<SubTexture name="brk talk loop0002" x="1208" y="1728" width="384" height="550" frameX="0" frameY="-6" frameWidth="390" frameHeight="556"/>
+	<SubTexture name="brk talk loop0003" x="1208" y="1728" width="384" height="550" frameX="0" frameY="-6" frameWidth="390" frameHeight="556"/>
+	<SubTexture name="brk talk loop0004" x="404" y="1728" width="390" height="547" frameX="0" frameY="-9" frameWidth="390" frameHeight="547"/>
+	<SubTexture name="brk talk loop0005" x="404" y="1728" width="390" height="547" frameX="0" frameY="-9" frameWidth="390" frameHeight="547"/>
+</TextureAtlas>
