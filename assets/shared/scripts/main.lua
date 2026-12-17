@@ -9,7 +9,7 @@ function onCreate()
     addLuaScript('scripts/brokaryoke/ui/ludum-record.lua', false)
 
     if not psliceStickers then
-        addHScript('scripts/brokaryoke/transitions/stickers.hx', false)
+        -- addHScript('scripts/brokaryoke/transitions/stickers.hx', false)
     end
 
     if songPath == 'garrulous' then

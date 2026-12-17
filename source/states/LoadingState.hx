@@ -10,6 +10,7 @@ import openfl.utils.Assets as OpenFlAssets;
 import flixel.graphics.FlxGraphic;
 import flixel.system.FlxAssets;
 import flixel.FlxState;
+import flixel.addons.display.FlxBackdrop;
 
 import flash.media.Sound;
 
@@ -68,18 +69,18 @@ class LoadingState extends MusicBeatState
 	var curPercent:Float = 0;
 	var stateChangeDelay:Float = 0;
 
-	#if PSYCH_WATERMARKS
-	var logo:FlxSprite;
-	var pessy:FlxSprite;
-	var loadingText:FlxText;
 
-	var timePassed:Float;
-	var shakeFl:Float;
-	var shakeMult:Float = 0;
-	
-	var isSpinning:Bool = false;
-	var spawnedPessy:Bool = false;
-	var pressedTimes:Int = 0;
+	#if BROKARYOKE_WATERMARKS
+	var bg:FlxSprite;
+	var whiteThings:FlxSprite;
+	var colorThings:FlxSprite;
+	var backgroundBall:FlxSprite;
+	var checkers:FlxSprite;
+	var loading:FlxSprite;
+	var chop:FlxSprite;
+
+	var booperTick:Int = 0;
+
 	#else
 	var funkay:FlxSprite;
 	#end
@@ -142,27 +143,53 @@ class LoadingState extends MusicBeatState
 		}
 		#end
 
-		#if PSYCH_WATERMARKS // PSYCH LOADING SCREEN
-		var bg = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
+		#if BROKARYOKE_WATERMARKS // PSYCH LOADING SCREEN
+		FlxG.mouse.visible = true;
+		
+		var bg = new FlxSprite().loadGraphic(Paths.image('loading_screen/bg/desatbg'));
 		bg.antialiasing = ClientPrefs.data.antialiasing;
-		bg.setGraphicSize(Std.int(FlxG.width));
-		bg.color = 0xFFD16FFF;
-		bg.updateHitbox();
+		bg.screenCenter();
+		bg.color = 0xFF8900D8;
 		addBehindBar(bg);
-	
-		loadingText = new FlxText(520, 600, 400, Language.getPhrase('now_loading', 'Now Loading', ['...']), 32);
-		loadingText.setFormat(Paths.font("vcr.ttf"), 32, FlxColor.WHITE, LEFT, OUTLINE_FAST, FlxColor.BLACK);
-		loadingText.borderSize = 2;
-		addBehindBar(loadingText);
-	
-		logo = new FlxSprite(0, 0).loadGraphic(Paths.image('loading_screen/icon'));
-		logo.antialiasing = ClientPrefs.data.antialiasing;
-		logo.scale.set(0.75, 0.75);
-		logo.updateHitbox();
-		logo.screenCenter();
-		logo.x -= 50;
-		logo.y -= 40;
-		addBehindBar(logo);
+
+		whiteThings = new FlxSprite(0, 0).loadGraphic(Paths.image('loading_screen/bg/whitethings'));
+		whiteThings.antialiasing = ClientPrefs.data.antialiasing;
+		whiteThings.scale.set(0.8, 0.8);
+		whiteThings.screenCenter();
+		addBehindBar(whiteThings);
+
+		colorThings = new FlxSprite(0, 0).loadGraphic(Paths.image('loading_screen/bg/desatcolorthings'));
+		colorThings.antialiasing = ClientPrefs.data.antialiasing;
+		colorThings.scale.set(0.8, 0.8);
+		colorThings.screenCenter();
+		colorThings.color = 0xFF8900D8;
+		addBehindBar(colorThings);
+
+		backgroundBall = new FlxSprite(0, 0).loadGraphic(Paths.image('loading_screen/bg/desatball'));
+		backgroundBall.antialiasing = ClientPrefs.data.antialiasing;
+		backgroundBall.scale.set(0.95, 0.95);
+		backgroundBall.screenCenter();
+		backgroundBall.color = 0xFF8900D8;
+		addBehindBar(backgroundBall);
+
+		var checkers:FlxBackdrop = new FlxBackdrop(Paths.image('loading_screen/checkersbored'));
+		checkers.antialiasing = ClientPrefs.data.antialiasing;
+		checkers.velocity.x = 160;
+		addBehindBar(checkers);
+
+		var loading = new FlxSprite().loadGraphic(Paths.image('loading_screen/loading'));
+		loading.antialiasing = ClientPrefs.data.antialiasing;
+		loading.screenCenter();
+		addBehindBar(loading);
+
+		chop = new FlxSprite(476, 1);
+		chop.frames = Paths.getSparrowAtlas('loading_screen/chop');
+		chop.animation.addByPrefix('idle', 'idle', 24, true);
+		chop.animation.addByPrefix('boop', 'boop', 24, true);
+		chop.antialiasing = ClientPrefs.data.antialiasing;
+		chop.scale.set(1, 1);
+		addBehindBar(chop);
+		chop.animation.play('idle');
 
 		#else // BASE GAME LOADING SCREEN
 		var bg = new FlxSprite().makeGraphic(1, 1, 0xFFCAFF4D);
@@ -229,75 +256,27 @@ class LoadingState extends MusicBeatState
 		}
 		#end
 
-		#if PSYCH_WATERMARKS // PSYCH LOADING SCREEN
-		timePassed += elapsed;
-		shakeFl += elapsed * 3000;
-		var dots:String = '';
-		switch(Math.floor(timePassed % 1 * 3))
-		{
-			case 0:
-				dots = '.';
-			case 1:
-				dots = '..';
-			case 2:
-				dots = '...';
-		}
-		loadingText.text = Language.getPhrase('now_loading', 'Now Loading{1}', [dots]);
+		#if BROKARYOKE_WATERMARKS // PSYCH LOADING SCREEN
+			booperTick = booperTick + 1;
+			
+			colorThings.angle = colorThings.angle + 0.1;
+			whiteThings.angle = whiteThings.angle + 0.05;
 
-		if(!spawnedPessy)
-		{
-			if(!transitioning && controls.ACCEPT)
-			{
-				shakeMult = 1;
-				FlxG.sound.play(Paths.sound('cancelMenu'));
-				pressedTimes++;
+			if (FlxG.mouse.justPressed && FlxG.mouse.overlaps(chop)) {
+				booperTick = 0;
+				FlxG.sound.play(Paths.sound('brokaryoke/boop'));
+				chop.animation.play('boop');
+				chop.y = 55;
+				chop.scale.y = 1.2;
+				if (chop.scale.y >= 1.2) {
+					FlxTween.tween(chop, {"y": 12}, 0.25, {ease: FlxEase.quadOut});
+					FlxTween.tween(chop, {"scale.y": 1}, 0.5, {ease: FlxEase.quadOut});
+				}
 			}
-			shakeMult = Math.max(0, shakeMult - elapsed * 5);
-			logo.offset.x = Math.sin(shakeFl * Math.PI / 180) * shakeMult * 100;
 
-			if(pressedTimes >= 5)
-			{
-				FlxG.camera.fade(0xAAFFFFFF, 0.5, true);
-				logo.visible = false;
-				spawnedPessy = true;
-				stateChangeDelay = 5;
-				FlxG.sound.play(Paths.sound('secret'));
-
-				pessy = new FlxSprite(700, 140);
-				pessy.frames = Paths.getSparrowAtlas('loading_screen/pessy');
-				pessy.animation.addByPrefix('run', 'run', 24, true);
-				pessy.animation.addByPrefix('spin', 'spin', 24, true);
-				pessy.antialiasing = ClientPrefs.data.antialiasing;
-				pessy.flipX = (logo.offset.x > 0);
-				pessy.visible = false;
-
-				new FlxTimer().start(0.01, function(tmr:FlxTimer) {
-					pessy.x = FlxG.width + 200;
-					pessy.velocity.x = -1100;
-					if(pessy.flipX)
-					{
-						pessy.x = -pessy.width - 200;
-						pessy.velocity.x *= -1;
-					}
-		
-					pessy.visible = true;
-					pessy.animation.play('run', true);
-					#if ACHIEVEMENTS_ALLOWED Achievements.unlock('pessy_easter_egg'); #end
-					
-					insert(members.indexOf(loadingText), pessy);
-				});
+			if (booperTick >= 30) {
+				chop.animation.play('idle');
 			}
-		}
-		else if(!isSpinning && (pessy.flipX && pessy.x > FlxG.width) || (!pessy.flipX && pessy.x < -pessy.width))
-		{
-			isSpinning = true;
-			pessy.animation.play('spin', true);
-			pessy.flipX = false;
-			pessy.x = 500;
-			pessy.y = FlxG.height + 500;
-			pessy.velocity.x = 0;
-			FlxTween.tween(pessy, {y: 10}, 0.65, {ease: FlxEase.quadOut});
-		}
 		#end
 	}
 
@@ -323,6 +302,9 @@ class LoadingState extends MusicBeatState
 			FlxG.sound.music.stop();
 
 		FlxG.camera.visible = false;
+		#if BROKARYOKE_WATERMARKS
+		FlxG.mouse.visible = false;
+		#end
 		MusicBeatState.switchState(target);
 		transitioning = true;
 		finishedLoading = true;

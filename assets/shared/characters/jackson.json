@@ -1,0 +1,55 @@
+{
+	"animations": [
+		{
+			"offsets": [0, 0],
+			"loop": false,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "jackson idle0"
+		},
+		{
+			"offsets": [74, -60],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "jackson left0"
+		},
+		{
+			"offsets": [37, -112],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "jackson down0"
+		},
+		{
+			"offsets": [-12, 25],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "jackson up0"
+		},
+		{
+			"offsets": [-117, -27],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "jackson right0"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/jackson_khimera",
+	"position": [-340, 20],
+	"healthicon": "jackson",
+	"flip_x": false,
+	"healthbar_colors": [27, 198, 255],
+	"camera_position": [60, 0],
+	"sing_duration": 4,
+	"scale": 1.15,
+	"_editor_isPlayer": false
+}

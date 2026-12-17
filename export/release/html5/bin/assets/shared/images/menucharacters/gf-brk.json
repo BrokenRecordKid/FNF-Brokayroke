@@ -1,8 +1,0 @@
-{
-	"antialiasing": true,
-	"confirm_anim": "M GF Idle0",
-	"idle_anim": "M GF Idle0",
-	"position": [110, 195],
-	"scale": 0.5,
-	"image": "Menu_GF_BRK"
-}

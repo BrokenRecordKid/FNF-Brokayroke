@@ -323,9 +323,17 @@ class PauseSubState extends MusicBeatSubstate
 					PlayState.instance.canResync = false;
 					Mods.loadTopMod();
 					if(PlayState.isStoryMode)
-						MusicBeatState.switchState(new StoryMenuState());
+						if(ClientPrefs.data.stickerTransition == true) {
+							openSubState(new StickerTransitionSubState(new StoryMenuState()));
+						} else {
+							MusicBeatState.switchState(new StoryMenuState());
+						}
 					else 
-						MusicBeatState.switchState(new FreeplayState());
+						if(ClientPrefs.data.stickerTransition == true) {
+							openSubState(new StickerTransitionSubState(new FreeplayState()));
+						} else {
+							MusicBeatState.switchState(new FreeplayState());
+						}
 
 					FlxG.sound.playMusic(Paths.music('freakyMenu'));
 					PlayState.changedDifficulty = false;

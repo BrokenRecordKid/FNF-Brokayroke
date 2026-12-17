@@ -2,5 +2,59 @@
 <TextureAtlas imagePath="jackson_khimera.png">
 	<!-- Created with Adobe Flash Professional version 15.0.0.173 -->
 	<!-- http://www.adobe.com/products/flash.html -->
-	<SubTexture name="jackson_idle0000" x="0" y="0" width="873" height="643"/>
+	<SubTexture name="jackson down0000" x="0" y="0" width="919" height="590" frameX="0" frameY="-13" frameWidth="932" frameHeight="603"/>
+	<SubTexture name="jackson down0001" x="0" y="0" width="919" height="590" frameX="0" frameY="-13" frameWidth="932" frameHeight="603"/>
+	<SubTexture name="jackson down0002" x="939" y="0" width="875" height="603" frameX="-57" frameY="0" frameWidth="932" frameHeight="603"/>
+	<SubTexture name="jackson down0003" x="939" y="0" width="875" height="603" frameX="-57" frameY="0" frameWidth="932" frameHeight="603"/>
+	<SubTexture name="jackson down0004" x="939" y="0" width="875" height="603" frameX="-57" frameY="0" frameWidth="932" frameHeight="603"/>
+	<SubTexture name="jackson down0005" x="939" y="0" width="875" height="603" frameX="-57" frameY="0" frameWidth="932" frameHeight="603"/>
+	<SubTexture name="jackson down0006" x="939" y="0" width="875" height="603" frameX="-57" frameY="0" frameWidth="932" frameHeight="603"/>
+	<SubTexture name="jackson down0007" x="939" y="0" width="875" height="603" frameX="-57" frameY="0" frameWidth="932" frameHeight="603"/>
+	<SubTexture name="jackson down0008" x="939" y="0" width="875" height="603" frameX="-57" frameY="0" frameWidth="932" frameHeight="603"/>
+	<SubTexture name="jackson down0009" x="939" y="0" width="875" height="603" frameX="-57" frameY="0" frameWidth="932" frameHeight="603"/>
+	<SubTexture name="jackson idle0000" x="1834" y="0" width="959" height="673" frameX="-1" frameY="-31" frameWidth="960" frameHeight="704"/>
+	<SubTexture name="jackson idle0001" x="2813" y="0" width="959" height="673" frameX="-1" frameY="-31" frameWidth="960" frameHeight="704"/>
+	<SubTexture name="jackson idle0002" x="0" y="693" width="959" height="673" frameX="-1" frameY="-31" frameWidth="960" frameHeight="704"/>
+	<SubTexture name="jackson idle0003" x="0" y="693" width="959" height="673" frameX="-1" frameY="-31" frameWidth="960" frameHeight="704"/>
+	<SubTexture name="jackson idle0004" x="979" y="693" width="950" height="704" frameX="0" frameY="0" frameWidth="960" frameHeight="704"/>
+	<SubTexture name="jackson idle0005" x="979" y="693" width="950" height="704" frameX="0" frameY="0" frameWidth="960" frameHeight="704"/>
+	<SubTexture name="jackson idle0006" x="1949" y="693" width="918" height="633" frameX="-30" frameY="-71" frameWidth="960" frameHeight="704"/>
+	<SubTexture name="jackson idle0007" x="1949" y="693" width="918" height="633" frameX="-30" frameY="-71" frameWidth="960" frameHeight="704"/>
+	<SubTexture name="jackson idle0008" x="2887" y="693" width="904" height="637" frameX="-50" frameY="-67" frameWidth="960" frameHeight="704"/>
+	<SubTexture name="jackson idle0009" x="2887" y="693" width="904" height="637" frameX="-50" frameY="-67" frameWidth="960" frameHeight="704"/>
+	<SubTexture name="jackson idle0010" x="0" y="1417" width="873" height="643" frameX="-71" frameY="-61" frameWidth="960" frameHeight="704"/>
+	<SubTexture name="jackson idle0011" x="0" y="1417" width="873" height="643" frameX="-71" frameY="-61" frameWidth="960" frameHeight="704"/>
+	<SubTexture name="jackson idle0012" x="0" y="1417" width="873" height="643" frameX="-71" frameY="-61" frameWidth="960" frameHeight="704"/>
+	<SubTexture name="jackson idle0013" x="0" y="1417" width="873" height="643" frameX="-71" frameY="-61" frameWidth="960" frameHeight="704"/>
+	<SubTexture name="jackson idle0014" x="0" y="1417" width="873" height="643" frameX="-71" frameY="-61" frameWidth="960" frameHeight="704"/>
+	<SubTexture name="jackson idle0015" x="0" y="1417" width="873" height="643" frameX="-71" frameY="-61" frameWidth="960" frameHeight="704"/>
+	<SubTexture name="jackson left0000" x="893" y="1417" width="913" height="645" frameX="0" frameY="0" frameWidth="942" frameHeight="645"/>
+	<SubTexture name="jackson left0001" x="1826" y="1417" width="903" height="641" frameX="-39" frameY="-4" frameWidth="942" frameHeight="645"/>
+	<SubTexture name="jackson left0002" x="1826" y="1417" width="903" height="641" frameX="-39" frameY="-4" frameWidth="942" frameHeight="645"/>
+	<SubTexture name="jackson left0003" x="1826" y="1417" width="903" height="641" frameX="-39" frameY="-4" frameWidth="942" frameHeight="645"/>
+	<SubTexture name="jackson left0004" x="1826" y="1417" width="903" height="641" frameX="-39" frameY="-4" frameWidth="942" frameHeight="645"/>
+	<SubTexture name="jackson left0005" x="1826" y="1417" width="903" height="641" frameX="-39" frameY="-4" frameWidth="942" frameHeight="645"/>
+	<SubTexture name="jackson left0006" x="1826" y="1417" width="903" height="641" frameX="-39" frameY="-4" frameWidth="942" frameHeight="645"/>
+	<SubTexture name="jackson left0007" x="1826" y="1417" width="903" height="641" frameX="-39" frameY="-4" frameWidth="942" frameHeight="645"/>
+	<SubTexture name="jackson left0008" x="1826" y="1417" width="903" height="641" frameX="-39" frameY="-4" frameWidth="942" frameHeight="645"/>
+	<SubTexture name="jackson right0000" x="2749" y="1417" width="867" height="679" frameX="-65" frameY="0" frameWidth="932" frameHeight="679"/>
+	<SubTexture name="jackson right0001" x="2749" y="1417" width="867" height="679" frameX="-65" frameY="0" frameWidth="932" frameHeight="679"/>
+	<SubTexture name="jackson right0002" x="0" y="2116" width="920" height="656" frameX="0" frameY="-20" frameWidth="932" frameHeight="679"/>
+	<SubTexture name="jackson right0003" x="0" y="2116" width="920" height="656" frameX="0" frameY="-20" frameWidth="932" frameHeight="679"/>
+	<SubTexture name="jackson right0004" x="0" y="2116" width="920" height="656" frameX="0" frameY="-20" frameWidth="932" frameHeight="679"/>
+	<SubTexture name="jackson right0005" x="0" y="2116" width="920" height="656" frameX="0" frameY="-20" frameWidth="932" frameHeight="679"/>
+	<SubTexture name="jackson right0006" x="0" y="2116" width="920" height="656" frameX="0" frameY="-20" frameWidth="932" frameHeight="679"/>
+	<SubTexture name="jackson right0007" x="0" y="2116" width="920" height="656" frameX="0" frameY="-20" frameWidth="932" frameHeight="679"/>
+	<SubTexture name="jackson right0008" x="0" y="2116" width="920" height="656" frameX="0" frameY="-20" frameWidth="932" frameHeight="679"/>
+	<SubTexture name="jackson right0009" x="0" y="2116" width="920" height="656" frameX="0" frameY="-20" frameWidth="932" frameHeight="679"/>
+	<SubTexture name="jackson up0000" x="940" y="2116" width="918" height="724"/>
+	<SubTexture name="jackson up0001" x="940" y="2116" width="918" height="724"/>
+	<SubTexture name="jackson up0002" x="1878" y="2116" width="865" height="688" frameX="-33" frameY="-36" frameWidth="918" frameHeight="724"/>
+	<SubTexture name="jackson up0003" x="1878" y="2116" width="865" height="688" frameX="-33" frameY="-36" frameWidth="918" frameHeight="724"/>
+	<SubTexture name="jackson up0004" x="1878" y="2116" width="865" height="688" frameX="-33" frameY="-36" frameWidth="918" frameHeight="724"/>
+	<SubTexture name="jackson up0005" x="1878" y="2116" width="865" height="688" frameX="-33" frameY="-36" frameWidth="918" frameHeight="724"/>
+	<SubTexture name="jackson up0006" x="1878" y="2116" width="865" height="688" frameX="-33" frameY="-36" frameWidth="918" frameHeight="724"/>
+	<SubTexture name="jackson up0007" x="1878" y="2116" width="865" height="688" frameX="-33" frameY="-36" frameWidth="918" frameHeight="724"/>
+	<SubTexture name="jackson up0008" x="1878" y="2116" width="865" height="688" frameX="-33" frameY="-36" frameWidth="918" frameHeight="724"/>
+	<SubTexture name="jackson up0009" x="1878" y="2116" width="865" height="688" frameX="-33" frameY="-36" frameWidth="918" frameHeight="724"/>
 </TextureAtlas>

@@ -49,6 +49,7 @@ function onBeatHit()
     if curBeat == 0 then
         setProperty('isCameraOnForcedPos', true)
         cameraSetTarget('opponent')
+        triggerEvent('Toggle Trail', 0, 0)
     end
     if curBeat == 4 then
         setProperty('isCameraOnForcedPos', true)
@@ -258,15 +259,15 @@ function onBeatHit()
     end
     if curBeat == 336 then
         cameraSetTarget('opponent')
-        triggerEvent('Toggle Trail', '1', '0')
+        triggerEvent('Toggle Trail', 1, 0)
     end
     if curBeat == 352 then
         cameraSetTarget('bf')
-        triggerEvent('Toggle Trail', '0', '1')
+        triggerEvent('Toggle Trail', 0, 1)
     end
     if curBeat == 336 then
         cameraSetTarget('opponent')
-        triggerEvent('Toggle Trail', '0', '0')
+        triggerEvent('Toggle Trail', 0, 0)
     end
     if curBeat == 376 then
         cameraSetTarget('bf')

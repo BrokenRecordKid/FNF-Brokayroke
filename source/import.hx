@@ -42,6 +42,8 @@ import objects.BGSprite;
 import states.PlayState;
 import states.LoadingState;
 
+import substates.StickerTransitionSubState;
+
 #if flxanimate
 import flxanimate.*;
 import flxanimate.PsychFlxAnimate as FlxAnimate;
