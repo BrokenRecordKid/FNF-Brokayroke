@@ -58,6 +58,12 @@ class GraphicsSettingsSubState extends BaseOptionsMenu
 			BOOL);
 		addOption(option);
 
+		var option:Option = new Option('Modded HUDs (LUA Scripting)', //Name
+			"If unchecked, keeps the regular Psych Engine HUD for all of the songs that have LUA scripted HUDS.", //Description
+			'moddedHUD',
+			BOOL);
+		addOption(option);
+
 		final refreshRate:Int = FlxG.stage.application.window.displayMode.refreshRate;
 		option.minValue = 60;
 		option.maxValue = 240;

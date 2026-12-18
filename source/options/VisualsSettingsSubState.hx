@@ -67,6 +67,21 @@ class VisualsSettingsSubState extends BaseOptionsMenu
 			option.onChange = onChangeSplashSkin;
 		}
 
+		var barsList:Array<String> = Mods.mergeAllTextsNamed('images/bars/list.txt');
+		if(barsList.length > 0)
+		{
+			if(!barsList.contains(ClientPrefs.data.healthAndTimeBars))
+				ClientPrefs.data.healthAndTimeBars = ClientPrefs.defaultData.healthAndTimeBars; //Reset to default if saved bar skin couldnt be found
+
+			barsList.insert(0, ClientPrefs.defaultData.healthAndTimeBars); //Default skin always comes first
+			var option:Option = new Option('Bar Skin:',
+				"Select your prefered healthbar skin.",
+				'healthAndTimeBars',
+				STRING,
+				barsList);
+			addOption(option);
+		}
+
 		var option:Option = new Option('Note Splash Opacity',
 			'How much transparent should the Note Splashes be.',
 			'splashAlpha',
@@ -157,6 +172,12 @@ class VisualsSettingsSubState extends BaseOptionsMenu
 		var option:Option = new Option('Combo Stacking',
 			"If unchecked, Ratings and Combo won't stack, saving on System Memory and making them easier to read",
 			'comboStacking',
+			BOOL);
+		addOption(option);
+
+		var option:Option = new Option('Smooth Healthbar',
+			"If unchecked, healthbar movement will stay snappy, like the original Psych Engine.",
+			'smoothHealthbar',
 			BOOL);
 		addOption(option);
 

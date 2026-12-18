@@ -4,7 +4,6 @@ local baseScale = 0.85
 function onCreate()
 	-- Triggered when the lua file is started, some variables weren't created yet
     setProperty('isCameraOnForcedPos', false)
-    setProperty('introSoundsSuffix', '-brokaryoke')
     -- addLuaScript('scripts/brokaryoke/misc/icon-jump.lua', false)
 
 	addHaxeLibrary('FlxBackdrop', 'flixel.addons.display')
@@ -31,8 +30,6 @@ function onCreate()
 	addLuaSprite('title', true)
     setProperty('title.visible', false)
 	setObjectCamera('title', 'game')
-
-    triggerEvent('Toggle Trail', '0', '0')
 end
 
 function onDestroy()
@@ -49,7 +46,6 @@ function onBeatHit()
     if curBeat == 0 then
         setProperty('isCameraOnForcedPos', true)
         cameraSetTarget('opponent')
-        triggerEvent('Toggle Trail', 0, 0)
     end
     if curBeat == 4 then
         setProperty('isCameraOnForcedPos', true)
@@ -259,15 +255,15 @@ function onBeatHit()
     end
     if curBeat == 336 then
         cameraSetTarget('opponent')
-        triggerEvent('Toggle Trail', 1, 0)
+        -- triggerEvent('Toggle Trail', '1', '0')
     end
     if curBeat == 352 then
         cameraSetTarget('bf')
-        triggerEvent('Toggle Trail', 0, 1)
+        -- triggerEvent('Toggle Trail', '0', '1')
     end
-    if curBeat == 336 then
+    if curBeat == 368 then
         cameraSetTarget('opponent')
-        triggerEvent('Toggle Trail', 0, 0)
+        -- triggerEvent('Toggle Trail', '0', '0')
     end
     if curBeat == 376 then
         cameraSetTarget('bf')

@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="Sprite_Hedgehog.png">
+	<!-- Created with Adobe Animate version 24.0.8.70 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="Sprite Idle0000" x="0" y="0" width="380" height="229"/>
+	<SubTexture name="Sprite Idle0001" x="0" y="0" width="380" height="229"/>
+	<SubTexture name="Sprite Idle0002" x="400" y="0" width="380" height="229"/>
+	<SubTexture name="Sprite Idle0003" x="400" y="0" width="380" height="229"/>
+	<SubTexture name="Sprite Idle0004" x="800" y="0" width="380" height="229"/>
+	<SubTexture name="Sprite Idle0005" x="800" y="0" width="380" height="229"/>
+	<SubTexture name="Sprite Idle0006" x="1200" y="0" width="380" height="229"/>
+	<SubTexture name="Sprite Idle0007" x="1200" y="0" width="380" height="229"/>
+	<SubTexture name="Sprite Idle0008" x="1600" y="0" width="380" height="229"/>
+	<SubTexture name="Sprite Idle0009" x="1600" y="0" width="380" height="229"/>
+	<SubTexture name="Sprite down0000" x="0" y="249" width="436" height="217"/>
+	<SubTexture name="Sprite down0001" x="0" y="249" width="436" height="217"/>
+	<SubTexture name="Sprite down0002" x="456" y="249" width="436" height="217"/>
+	<SubTexture name="Sprite down0003" x="456" y="249" width="436" height="217"/>
+	<SubTexture name="Sprite down0004" x="912" y="249" width="436" height="217"/>
+	<SubTexture name="Sprite down0005" x="912" y="249" width="436" height="217"/>
+	<SubTexture name="Sprite left0000" x="1368" y="249" width="429" height="231"/>
+	<SubTexture name="Sprite left0001" x="1368" y="249" width="429" height="231"/>
+	<SubTexture name="Sprite left0002" x="0" y="500" width="429" height="231"/>
+	<SubTexture name="Sprite left0003" x="0" y="500" width="429" height="231"/>
+	<SubTexture name="Sprite left0004" x="449" y="500" width="429" height="231"/>
+	<SubTexture name="Sprite left0005" x="449" y="500" width="429" height="231"/>
+	<SubTexture name="Sprite right0000" x="898" y="500" width="366" height="239"/>
+	<SubTexture name="Sprite right0001" x="898" y="500" width="366" height="239"/>
+	<SubTexture name="Sprite right0002" x="1284" y="500" width="366" height="239"/>
+	<SubTexture name="Sprite right0003" x="1284" y="500" width="366" height="239"/>
+	<SubTexture name="Sprite right0004" x="1670" y="500" width="366" height="239"/>
+	<SubTexture name="Sprite right0005" x="1670" y="500" width="366" height="239"/>
+	<SubTexture name="Sprite up0000" x="0" y="759" width="331" height="307"/>
+	<SubTexture name="Sprite up0001" x="0" y="759" width="331" height="307"/>
+	<SubTexture name="Sprite up0002" x="351" y="759" width="331" height="307"/>
+	<SubTexture name="Sprite up0003" x="351" y="759" width="331" height="307"/>
+	<SubTexture name="Sprite up0004" x="702" y="759" width="331" height="307"/>
+	<SubTexture name="Sprite up0005" x="702" y="759" width="331" height="307"/>
+</TextureAtlas>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="vs.png">
+<SubTexture name="vs idle0000" x="0" y="511" width="483" height="364" frameX="-713" frameY="-274" frameWidth="1920" frameHeight="1080" />
+<SubTexture name="vs idle0001" x="0" y="511" width="483" height="364" frameX="-713" frameY="-274" frameWidth="1920" frameHeight="1080" />
+<SubTexture name="vs select0000" x="483" y="511" width="421" height="282" frameX="-744" frameY="-315" frameWidth="1920" frameHeight="1080" />
+<SubTexture name="vs select0001" x="0" y="0" width="591" height="511" frameX="-658" frameY="-181" frameWidth="1920" frameHeight="1080" />
+<SubTexture name="vs select0002" x="0" y="0" width="591" height="511" frameX="-658" frameY="-181" frameWidth="1920" frameHeight="1080" />
+<SubTexture name="vs select0003" x="591" y="0" width="586" height="457" frameX="-661" frameY="-217" frameWidth="1920" frameHeight="1080" />
+<SubTexture name="vs select0004" x="591" y="0" width="586" height="457" frameX="-661" frameY="-217" frameWidth="1920" frameHeight="1080" />
+</TextureAtlas>

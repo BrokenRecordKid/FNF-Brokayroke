@@ -7,17 +7,19 @@ local bfJsonText = getTextFromFile('characters/' .. boyfriendName .. '.json')
 
 function onCreatePost()
     addHaxeLibrary('FlxPieDial', 'flixel.addons.display')
-
+	
 	setProperty('timeBar.visible', false);
 	setProperty('timeTxt.visible', false);
 	setProperty('scoreTxt.visible', false);
 	setProperty('healthBar.visible', false);
 
 	if downscroll then
+		plusOrMinusScore = -70;
 		setProperty('healthBar.y', tonumber(77));
 		setProperty('iconP1.y', tonumber(2));
 		setProperty('iconP2.y', tonumber(2));
 	else
+		plusOrMinusScore = 25;
 		setProperty('healthBar.y', tonumber(653));
 		setProperty('iconP1.y', tonumber(578));
 		setProperty('iconP2.y', tonumber(578));
@@ -26,11 +28,11 @@ function onCreatePost()
 	-- setHealthBarColors('F32A16', '16FF26');
 	setTimeBarColors('white', 'gray');
 
-    MakeHudImage('ZagBarCT2', 'brokaryoke/ui/ludum-record/zag-bar', nil, downscroll and -135 or 640, 1.09, 1);
+    MakeHudImage('ZagBarCT2', 'brokaryoke/ui/ludum-record/zag-bar', nil, downscroll and -20 or 640, 1.09, 1, false);
 	screenCenter('ZagBarCT2', 'x');
     setProperty('ZagBarCT2.color', getColorFromHex(to_hex(getProperty('dad.healthColorArray'))));
 
-    MakeHudImage('ZagBarCT1', 'brokaryoke/ui/ludum-record/zag-bar', nil, getProperty('ZagBarCT2.y'), getProperty('ZagBarCT2.scale.x'), 1);
+    MakeHudImage('ZagBarCT1', 'brokaryoke/ui/ludum-record/zag-bar', nil, getProperty('ZagBarCT2.y'), getProperty('ZagBarCT2.scale.x'), 1, false);
 	screenCenter('ZagBarCT1', 'x');
     setProperty('ZagBarCT1.color', getColorFromHex(to_hex(getProperty('boyfriend.healthColorArray'))));
 
@@ -38,23 +40,16 @@ function onCreatePost()
 		setProperty('ZagBar'..item..'.flipY', downscroll);
 	end
 
-    makeLuaSprite('opponentDisc', 'brokaryoke/ui/ludum-record/broken-record', -290, downscroll and -295 or 470);
-    setObjectCamera('opponentDisc', 'hud');
-    scaleObject('opponentDisc', 0.65, 0.65);
-    addLuaSprite('opponentDisc', false);
-
-    makeLuaSprite('playerDisc', 'brokaryoke/ui/ludum-record/broken-record', 1045, downscroll and -295 or 470);
-    setObjectCamera('playerDisc', 'hud');
-    scaleObject('playerDisc', 0.65, 0.65);
-    addLuaSprite('playerDisc', false);
+    MakeHudImage('opponentDisc', 'brokaryoke/ui/ludum-record/broken-record', -440, downscroll and -265 or 440, 0.65, 0.65, false);
+    MakeHudImage('playerDisc', 'brokaryoke/ui/ludum-record/broken-record', 1015, downscroll and -265 or 440, 0.65, 0.65, false);
 
 	runHaxeCode([[
             var scoreAlphabet = new Alphabet(0, 0, "Score: ]]..score..[[", true);
             scoreAlphabet.setScale(0.5, 0.5);
             scoreAlphabet.updateHitbox();
             scoreAlphabet.cameras = [camHUD];
-            scoreAlphabet.x = 700;
-            scoreAlphabet.y = ]]..getProperty('healthBar.y')..[[ + 25;
+            scoreAlphabet.x = 900;
+            scoreAlphabet.y = ]]..getProperty('healthBar.y')..[[ + ]]..plusOrMinusScore..[[;
             game.add(scoreAlphabet);
 			setVar('scoreAlphabet', scoreAlphabet);
 	]]);
@@ -83,11 +78,17 @@ end
 
 function onUpdate()
     setProperty('timePie.amount', getProperty('songPercent'));
-	setProperty('scoreAlphabet.text', 'Score: '..addCommas(score));
-	setProperty('timeAlphabet.text', fixTimer((songLength) - getSongPosition() + noteOffset));
-
-	setProperty('timeAlphabet.alpha', getProperty('timeTxt.alpha'));
 	setProperty('timePie.alpha', getProperty('timeBar.alpha'));
+
+	setProperty('timeAlphabet.text', fixTimer((songLength) - getSongPosition() + noteOffset));
+	setProperty('timeAlphabet.alpha', getProperty('timeTxt.alpha'));
+
+	if botPlay then
+		setProperty('scoreAlphabet.text', '[BOTPLAY]');
+		setProperty('botplayTxt.visible', false);
+	else
+		setProperty('scoreAlphabet.text', 'Score: '..addCommas(score));
+	end
 
 	setProperty('ZagBarCT1.alpha', getProperty('healthBar.alpha'));
 	setProperty('ZagBarCT2.alpha', getProperty('healthBar.alpha'));
@@ -97,14 +98,15 @@ function onUpdate()
 end
 
 function onUpdatePost(elapsed)
+	-- this part is essentially useless since this is on the source code version lol
 	if dadJsonText ~= nil and string.find(dadJsonText, "winning_icon") then
 		if getProperty('healthBar.percent') < 20 then
-			setProperty('iconP2.animation.curAnim.curFrame', 2);
+			-- setProperty('iconP2.animation.curAnim.curFrame', 2);
 		end
 	end
 	if bfJsonText ~= nil and string.find(bfJsonText, "winning_icon") then
 		if getProperty('healthBar.percent') > 80 then
-			setProperty('iconP1.animation.curAnim.curFrame', 2);
+			-- setProperty('iconP1.animation.curAnim.curFrame', 2);
 		end
 	end
     
@@ -131,26 +133,13 @@ function goodNoteHit(id, direction, noteType, isSustainNote)
 	-- noteData: 0 = Left, 1 = Down, 2 = Up, 3 = Right
 	-- noteType: The note type string/tag
 	-- isSustainNote: If it's a hold note, can be either true or false
-
-    if isSustainNote == false then
-		cancelTween('scoreAlphabetBumpX');
-		cancelTween('scoreAlphabetBumpY');
-
-        -- Snap to larger scale
-        setProperty('scoreAlphabet.scale.x', 0.55);
-        setProperty('scoreAlphabet.scale.y', 0.55);
-        
-        -- Tween back to normal scale
-        doTweenX('scoreAlphabetBumpX', 'scoreAlphabet.scale', 0.5, 0.5, 'cubeOut');
-        doTweenY('scoreAlphabetBumpY', 'scoreAlphabet.scale', 0.5, 0.5, 'cubeOut');
-    end
 end
 
-function MakeHudImage(tag, image, posX, posY, scaleX,scaleY)
+function MakeHudImage(tag, image, posX, posY, scaleX, scaleY, front)
     makeLuaSprite(tag, image, posX, posY);
     scaleObject(tag, scaleX, scaleY, false);
     setObjectCamera(tag, 'hud');
-    addLuaSprite(tag);
+    addLuaSprite(tag, front);
 end
 
 function to_hex(rgb) -- IT WORKS, IT FUCKING SHITTY WORKS, YEAAAAAAAAAAAAAAAAAAAAAAAAAAH

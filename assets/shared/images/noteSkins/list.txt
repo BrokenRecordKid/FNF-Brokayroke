@@ -3,3 +3,5 @@ Chip
 BRK
 Breakcord
 Spotted
+Mario
+DDLC

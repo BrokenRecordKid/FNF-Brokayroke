@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="lightning.png">
+<SubTexture name="lightning loop0000" x="0" y="0" width="430" height="1112" frameX="-750" frameY="0" frameWidth="1920" frameHeight="1080" />
+<SubTexture name="lightning loop0001" x="430" y="0" width="414" height="1112" frameX="-801" frameY="0" frameWidth="1920" frameHeight="1080" />
+<SubTexture name="lightning loop0002" x="844" y="0" width="505" height="1112" frameX="-774" frameY="0" frameWidth="1920" frameHeight="1080" />
+<SubTexture name="lighting select0000" x="1349" y="0" width="214" height="1112" frameX="-857" frameY="0" frameWidth="1920" frameHeight="1080" />
+<SubTexture name="lighting select0001" x="1563" y="0" width="120" height="1112" frameX="-907" frameY="0" frameWidth="1920" frameHeight="1080" />
+<SubTexture name="lighting select0002" x="1683" y="0" width="1952" height="1112" frameX="0" frameY="0" frameWidth="1920" frameHeight="1080" />
+</TextureAtlas>

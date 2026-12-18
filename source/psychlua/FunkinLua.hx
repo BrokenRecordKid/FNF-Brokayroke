@@ -85,6 +85,8 @@ class FunkinLua {
 		set('luaDebugMode', false);
 		set('luaDeprecatedWarnings', true);
 		set('version', MainMenuState.psychEngineVersion.trim());
+		set('brokayrokeVersion', MainMenuState.brokayrokeVersion.trim());
+		set('fnfVersion', MainMenuState.fnfVersion.trim());
 		set('modFolder', this.modFolder);
 
 		// Song/Week shit
@@ -197,6 +199,8 @@ class FunkinLua {
 		set('shadersEnabled', ClientPrefs.data.shaders);
 		set('scriptName', scriptName);
 		set('currentModDirectory', Mods.currentModDirectory);
+
+		set('moddedHUD', ClientPrefs.data.moddedHUD);
 
 		// Noteskin/Splash
 		set('noteSkin', ClientPrefs.data.noteSkin);

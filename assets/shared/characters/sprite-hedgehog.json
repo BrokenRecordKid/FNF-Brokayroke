@@ -1,0 +1,56 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [0, 0],
+			"anim": "idle",
+			"fps": 24,
+			"name": "Sprite Idle",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [49, 2],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "Sprite left",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [55, -12],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "Sprite down",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-49, 78],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "Sprite up",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-13, 10],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "Sprite right",
+			"indices": []
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/Sprite_Hedgehog",
+	"position": [90, 510],
+	"healthicon": "sprite-hedgehog",
+	"flip_x": false,
+	"healthbar_colors": [0, 204, 255],
+	"camera_position": [0, 0],
+	"sing_duration": 4,
+	"scale": 1,
+	"winning_icon": true,
+	"_editor_isPlayer": false
+}

@@ -11,12 +11,22 @@ import flixel.util.FlxTimer;
 import flixel.FlxState;
 import flixel.FlxSubState;
 
+import haxe.Json;
+import openfl.utils.Assets;
+
+import sys.io.File;
+import sys.FileSystem;
+
+typedef StickerData = {
+    var sticker_images:Array<String>;
+}
+
 class StickerTransitionSubState extends MusicBeatSubstate
 {
 	public static var nextState:FlxState;
 
 	var stickers:FlxTypedGroup<FlxSprite>;
-	var stickerNames:Array<String> = ['jacksonSticker1', 'jacksonSticker2', 'jacksonSticker3', 'snapSticker1', 'snapSticker2', 'snapSticker3', 'chopSticker1', 'chopSticker2', 'chopSticker3', 'stimpySticker1', 'stimpySticker2', 'stimpySticker3', 'renSticker1', 'renSticker2', 'renSticker3', 'chimeraSticker1', 'chimeraSticker2', 'chimeraSticker3'];
+	var stickerNames:Array<String> = [];
 	var popSounds:Array<String> = ['keyClick1', 'keyClick2', 'keyClick3', 'keyClick4', 'keyClick5', 'keyClick7', 'keyClick8', 'keyClick9'];
 
 	var cols:Int = 8;
@@ -28,11 +38,28 @@ class StickerTransitionSubState extends MusicBeatSubstate
 		super();
 		if (targetState != null)
 			nextState = targetState;
+
+        cameras = [FlxG.cameras.list[FlxG.cameras.list.length - 1]];
+
 	}
 
 	override function create()
 	{
 		super.create();
+
+		var path:String = Paths.getTextFromFile('images/transitionSwag/stickers-set-brk/stickers.json');
+		if (FileSystem.exists(path)) {
+			var rawJson:String = File.getContent(path);
+			var parsedData:StickerData = cast Json.parse(rawJson);
+
+			// Loop through every item in the array
+			for (item in parsedData.sticker_images) {
+				stickerNames.push(item);
+			}
+		} else {
+			stickerNames = ['jacksonSticker1', 'jacksonSticker2', 'jacksonSticker3', 'snapSticker1', 'snapSticker2', 'snapSticker3', 'chopSticker1', 'chopSticker2', 'chopSticker3', 'stimpySticker1', 'stimpySticker2', 'stimpySticker3', 'renSticker1', 'renSticker2', 'renSticker3', 'gijinkaSticker1', 'gijinkaSticker2', 'gijinkaSticker3'];
+		}
+
 
 		stickers = new FlxTypedGroup<FlxSprite>();
 		add(stickers);
@@ -75,9 +102,14 @@ class StickerTransitionSubState extends MusicBeatSubstate
 				FlxG.sound.play(Paths.sound('stickersounds/keys/' + sfx), 0.7);
 
 				sticker.alpha = 1;
+				
+				sticker.scale.x = sticker.scale.y = FlxG.random.float(0.97, 1.02);
+
+				/*
 				FlxTween.tween(sticker.scale, {x: 1, y: 1}, 0.14, {
 					ease: FlxEase.backOut
 				});
+				*/
 			});
 		}
 

@@ -78,6 +78,10 @@ import states.TitleState;
 	public var discordRPC:Bool = true;
 	public var loadingScreen:Bool = true;
 	public var language:String = 'en-US';
+
+	public var smoothHealthbar:Bool = true;
+	public var healthAndTimeBars:String = 'Default';
+	public var moddedHUD:Bool = true;
 }
 
 class ClientPrefs {

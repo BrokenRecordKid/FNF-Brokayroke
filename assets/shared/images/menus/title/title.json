@@ -1,0 +1,15 @@
+{	
+	"titlex": -150,
+	"titley": 5,
+	"titlescale": 0.5,
+	"startx": 100,
+	"starty": 576,
+	"startscale": 1,
+	"characterx": 512,
+	"charactery": 40,
+	"characterscale": 0.5,
+	"backgroundSprite": "",
+	"bpm": 102,
+
+	"idle": false
+}

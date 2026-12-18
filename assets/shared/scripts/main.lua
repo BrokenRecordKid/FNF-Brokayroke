@@ -6,13 +6,11 @@ function thatModSeting(Set)
 end
 
 function onCreate()    
-    addLuaScript('scripts/brokaryoke/ui/ludum-record.lua', false)
-
-    if not psliceStickers then
-        -- addHScript('scripts/brokaryoke/transitions/stickers.hx', false)
+    if moddedHUD then
+        addLuaScript('scripts/brokaryoke/ui/ludum-record.lua', false)
     end
 
     if songPath == 'garrulous' then
-        setPropertyFromClass('substates.PauseSubState', 'songName', 'Stay In Your Lane')
+        -- setPropertyFromClass('substates.PauseSubState', 'songName', 'Stay In Your Lane')
     end
 end

@@ -1,0 +1,64 @@
+{
+	"animations": {
+		"purple": {
+			"prefix": "doki splash purple 1",
+			"offsets": [
+				-48,
+				-49
+			],
+			"indices": [],
+			"fps": [
+				24,
+				30
+			],
+			"name": "purple",
+			"noteData": 0
+		},
+		"blue": {
+			"prefix": "doki splash blue 1",
+			"offsets": [
+				-48,
+				-49
+			],
+			"indices": [],
+			"fps": [
+				24,
+				30
+			],
+			"name": "blue",
+			"noteData": 1
+		},
+		"green": {
+			"prefix": "doki splash green 1",
+			"offsets": [
+				-48,
+				-49
+			],
+			"indices": [],
+			"fps": [
+				24,
+				30
+			],
+			"name": "green",
+			"noteData": 2
+		},
+		"red": {
+			"prefix": "doki splash red 1",
+			"offsets": [
+				-48,
+				-49
+			],
+			"indices": [],
+			"fps": [
+				24,
+				30
+			],
+			"name": "red",
+			"noteData": 3
+		}
+	},
+	"allowRGB": true,
+	"allowPixel": true,
+	"rgb": null,
+	"scale": 1
+}
