@@ -1936,7 +1936,7 @@
 	"gfVersion": "gf-brk",
 	"gameOverLoop": "saveMe",
 	"charter": "Broken Record Kid",
-	"gameOverChar": "bf-dead",
+	"gameOverChar": "bf-brk",
 	"stage": "busStop",
 	"needsVoices": true,
 	"bpm": 155,

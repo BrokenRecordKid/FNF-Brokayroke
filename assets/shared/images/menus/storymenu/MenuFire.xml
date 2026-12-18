@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="MenuFire.png">
+<SubTexture name="BURNN0000" x="0" y="0" width="1952" height="1112" frameX="0" frameY="0" frameWidth="1920" frameHeight="1080" />
+<SubTexture name="BURNN0001" x="1952" y="0" width="1952" height="1112" frameX="0" frameY="0" frameWidth="1920" frameHeight="1080" />
+<SubTexture name="BURNN0002" x="0" y="1112" width="1952" height="1112" frameX="0" frameY="0" frameWidth="1920" frameHeight="1080" />
+<SubTexture name="BURNN0003" x="1952" y="1112" width="1952" height="1112" frameX="0" frameY="0" frameWidth="1920" frameHeight="1080" />
+<SubTexture name="BURNN0004" x="0" y="0" width="1952" height="1112" frameX="0" frameY="0" frameWidth="1920" frameHeight="1080" />
+<SubTexture name="BURNN0005" x="1952" y="0" width="1952" height="1112" frameX="0" frameY="0" frameWidth="1920" frameHeight="1080" />
+<SubTexture name="BURNN0006" x="0" y="1112" width="1952" height="1112" frameX="0" frameY="0" frameWidth="1920" frameHeight="1080" />
+<SubTexture name="BURNN0007" x="1952" y="1112" width="1952" height="1112" frameX="0" frameY="0" frameWidth="1920" frameHeight="1080" />
+</TextureAtlas>

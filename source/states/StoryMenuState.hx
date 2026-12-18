@@ -25,7 +25,9 @@ class StoryMenuState extends MusicBeatState
 	var curDifficulty:Int = 1;
 
 	var txtWeekTitle:FlxText;
-	var bgSprite:FlxSprite;
+	var fire:FlxSprite;
+	var lightning:FlxSprite;
+	var vs:FlxSprite;
 
 	private static var curWeek:Int = 0;
 
@@ -76,20 +78,55 @@ class StoryMenuState extends MusicBeatState
 		txtWeekTitle.setFormat(Paths.font("vcr.ttf"), 32, FlxColor.WHITE, RIGHT);
 		txtWeekTitle.alpha = 0.7;
 
-		var ui_tex = Paths.getSparrowAtlas('campaign_menu_UI_assets');
+		var ui_tex = Paths.getSparrowAtlas('menus/storymenu/campaign_menu_UI_assets');
+		/*
 		var bgYellow:FlxSprite = new FlxSprite(0, 56).makeGraphic(FlxG.width, 386, 0xFFF9CF51);
 		bgSprite = new FlxSprite(0, 56);
+		*/
+
+		fire = new FlxSprite(0, 0);
+		fire.antialiasing = ClientPrefs.data.antialiasing;
+		fire.frames = Paths.getSparrowAtlas('menus/storymenu/MenuFire');
+		fire.animation.addByPrefix('idle', "BURNN", 12, true);
+		fire.animation.play('idle');
+		fire.screenCenter();
+
+		lightning = new FlxSprite(0, 0);
+		lightning.antialiasing = ClientPrefs.data.antialiasing;
+		lightning.frames = Paths.getSparrowAtlas('menus/storymenu/lightning');
+		lightning.animation.addByPrefix('idle', "lightning loop", 24, true);
+		lightning.animation.addByPrefix('confirm', "lighting select", 24, false);
+		lightning.animation.play('idle');
+		lightning.screenCenter();
+
+		vs = new FlxSprite(0, 0);
+		vs.antialiasing = ClientPrefs.data.antialiasing;
+		vs.frames = Paths.getSparrowAtlas('menus/storymenu/vs');
+		vs.animation.addByPrefix('idle', "vs idle", 24, true);
+		vs.animation.addByPrefix('confirm', "vs select", 24, false);
+		vs.animation.play('idle');
+		vs.screenCenter();
+
+		var campBarsYeah:FlxSprite = new FlxSprite(0, 0).loadGraphic(Paths.image('menus/storymenu/campeign bars'));
+		campBarsYeah.antialiasing = ClientPrefs.data.antialiasing;
+
+		var campBarsYeahh:FlxSprite = new FlxSprite(0, 0).loadGraphic(Paths.image('menus/storymenu/campeign barss'));
+		campBarsYeahh.antialiasing = ClientPrefs.data.antialiasing;
 
 		grpWeekText = new FlxTypedGroup<MenuItem>();
 		add(grpWeekText);
-
-		var blackBarThingie:FlxSprite = new FlxSprite().makeGraphic(FlxG.width, 56, FlxColor.BLACK);
-		add(blackBarThingie);
 
 		grpWeekCharacters = new FlxTypedGroup<MenuCharacter>();
 
 		grpLocks = new FlxTypedGroup<FlxSprite>();
 		add(grpLocks);
+
+		difficultySelectors = new FlxGroup();
+		add(difficultySelectors);
+
+		// add(bgYellow);
+		add(fire);
+		add(campBarsYeah);
 
 		var num:Int = 0;
 		var itemTargetY:Float = 0;
@@ -101,7 +138,7 @@ class StoryMenuState extends MusicBeatState
 			{
 				loadedWeeks.push(weekFile);
 				WeekData.setDirectoryFromWeek(weekFile);
-				var weekThing:MenuItem = new MenuItem(0, bgSprite.y + 396, WeekData.weeksList[i]);
+				var weekThing:MenuItem = new MenuItem(0, 452, WeekData.weeksList[i]);
 				weekThing.y += ((weekThing.height + 20) * num);
 				weekThing.ID = num;
 				weekThing.targetY = itemTargetY;
@@ -135,8 +172,9 @@ class StoryMenuState extends MusicBeatState
 			grpWeekCharacters.add(weekCharacterThing);
 		}
 
-		difficultySelectors = new FlxGroup();
-		add(difficultySelectors);
+		add(grpWeekCharacters);
+		add(lightning);
+		add(vs);
 
 		leftArrow = new FlxSprite(850, grpWeekText.members[0].y + 10);
 		leftArrow.antialiasing = ClientPrefs.data.antialiasing;
@@ -165,20 +203,12 @@ class StoryMenuState extends MusicBeatState
 		rightArrow.animation.play('idle');
 		difficultySelectors.add(rightArrow);
 
-		add(bgYellow);
-		add(bgSprite);
-		add(grpWeekCharacters);
-
-		var tracksSprite:FlxSprite = new FlxSprite(FlxG.width * 0.07 + 100, bgSprite.y + 425).loadGraphic(Paths.image('Menu_Tracks'));
-		tracksSprite.antialiasing = ClientPrefs.data.antialiasing;
-		tracksSprite.x -= tracksSprite.width/2;
-		add(tracksSprite);
-
-		txtTracklist = new FlxText(FlxG.width * 0.05, tracksSprite.y + 60, 0, "", 32);
+		txtTracklist = new FlxText(FlxG.width * 0.05, 541, 0, "", 42);
 		txtTracklist.alignment = CENTER;
 		txtTracklist.font = Paths.font("vcr.ttf");
-		txtTracklist.color = 0xFFe55777;
+		txtTracklist.color = 0xffffffff;
 		add(txtTracklist);
+		add(campBarsYeahh);
 		add(scoreText);
 		add(txtWeekTitle);
 
@@ -332,6 +362,8 @@ class StoryMenuState extends MusicBeatState
 			if (stopspamming == false)
 			{
 				FlxG.sound.play(Paths.sound('confirmMenu'));
+				lightning.animation.play('confirm');
+				vs.animation.play('confirm');
 
 				grpWeekText.members[curWeek].isFlashing = true;
 				for (char in grpWeekCharacters.members)
@@ -381,7 +413,7 @@ class StoryMenuState extends MusicBeatState
 		WeekData.setDirectoryFromWeek(loadedWeeks[curWeek]);
 
 		var diff:String = Difficulty.getString(curDifficulty, false);
-		var newImage:FlxGraphic = Paths.image('menudifficulties/' + Paths.formatToSongPath(diff));
+		var newImage:FlxGraphic = Paths.image('menus/storymenu/difficulties/' + Paths.formatToSongPath(diff));
 		//trace(Mods.currentModDirectory + ', menudifficulties/' + Paths.formatToSongPath(diff));
 
 		if(sprDifficulty.graphic != newImage)
@@ -429,12 +461,12 @@ class StoryMenuState extends MusicBeatState
 				item.alpha = 1;
 		}
 
-		bgSprite.visible = true;
+		// bgSprite.visible = true;
 		var assetName:String = leWeek.weekBackground;
 		if(assetName == null || assetName.length < 1) {
-			bgSprite.visible = false;
+			// bgSprite.visible = false;
 		} else {
-			bgSprite.loadGraphic(Paths.image('menubackgrounds/menu_' + assetName));
+			// bgSprite.loadGraphic(Paths.image('menubackgrounds/menu_' + assetName));
 		}
 		PlayState.storyWeek = curWeek;
 
