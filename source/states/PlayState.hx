@@ -2666,6 +2666,8 @@ class PlayState extends MusicBeatState
 
 		var daLoop:Int = 0;
 		var xThing:Float = 0;
+		var yThing:Float = 0;
+
 		if (showCombo)
 			comboGroup.add(comboSpr);
 
@@ -2696,13 +2698,38 @@ class PlayState extends MusicBeatState
 				{
 					numScore.destroy();
 				},
-				startDelay: Conductor.crochet * 0.002 / playbackRate
+				startDelay: Conductor.crochet * 0.001 / playbackRate
 			});
 
 			daLoop++;
-			if(numScore.x > xThing) xThing = numScore.x;
+			xThing = numScore.x;
+			yThing = numScore.y;
+
+			numScore.scale.x *= 1.2;
+			numScore.scale.y *= 1.2;
+			FlxTween.tween(numScore.scale, {x: numScore.scale.x / 1.2, y: numScore.scale.y / 1.2}, 0.2, {
+				onComplete: function(twn:FlxTween) {
+				}
+			});
 		}
 		comboSpr.x = xThing + 50;
+
+		comboSpr.x = xThing + 50;
+		comboSpr.y = yThing - 11;
+
+		rating.scale.x *= 1.2;
+		rating.scale.y *= 1.2;
+		FlxTween.tween(rating.scale, {x: rating.scale.x / 1.2, y: rating.scale.y / 1.2}, 0.2, {
+			onComplete: function(twn:FlxTween) {
+			}
+		});
+		comboSpr.scale.x *= 1.2;
+		comboSpr.scale.y *= 1.2;
+		FlxTween.tween(comboSpr.scale, {x: comboSpr.scale.x / 1.2, y: comboSpr.scale.y / 1.2}, 0.2, {
+			onComplete: function(twn:FlxTween) {
+			}
+		});
+
 		FlxTween.tween(rating, {alpha: 0}, 0.2 / playbackRate, {
 			startDelay: Conductor.crochet * 0.001 / playbackRate
 		});
@@ -2713,7 +2740,7 @@ class PlayState extends MusicBeatState
 				comboSpr.destroy();
 				rating.destroy();
 			},
-			startDelay: Conductor.crochet * 0.002 / playbackRate
+			startDelay: Conductor.crochet * 0.001 / playbackRate
 		});
 	}
 
