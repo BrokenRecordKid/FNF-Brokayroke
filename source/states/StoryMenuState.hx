@@ -126,6 +126,8 @@ class StoryMenuState extends MusicBeatState
 
 		// add(bgYellow);
 		add(fire);
+		add(lightning);
+		add(vs);
 		add(campBarsYeah);
 
 		var num:Int = 0;
@@ -173,8 +175,6 @@ class StoryMenuState extends MusicBeatState
 		}
 
 		add(grpWeekCharacters);
-		add(lightning);
-		add(vs);
 
 		leftArrow = new FlxSprite(850, grpWeekText.members[0].y + 10);
 		leftArrow.antialiasing = ClientPrefs.data.antialiasing;
