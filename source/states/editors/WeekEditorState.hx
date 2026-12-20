@@ -20,12 +20,15 @@ import states.editors.content.Prompt;
 class WeekEditorState extends MusicBeatState implements PsychUIEventHandler.PsychUIEvent
 {
 	var txtWeekTitle:FlxText;
-	var bgSprite:FlxSprite;
 	var lock:FlxSprite;
 	var txtTracklist:FlxText;
 	var grpWeekCharacters:FlxTypedGroup<MenuCharacter>;
 	var weekThing:MenuItem;
 	var missingFileText:FlxText;
+
+	var fire:FlxSprite;
+	var lightning:FlxSprite;
+	var vs:FlxSprite;
 
 	public static var unsavedProgress:Bool = false;
 
@@ -43,18 +46,44 @@ class WeekEditorState extends MusicBeatState implements PsychUIEventHandler.Psyc
 		txtWeekTitle.setFormat(Paths.font("vcr.ttf"), 32, FlxColor.WHITE, RIGHT);
 		txtWeekTitle.alpha = 0.7;
 		
-		var ui_tex = Paths.getSparrowAtlas('campaign_menu_UI_assets');
-		var bgYellow:FlxSprite = new FlxSprite(0, 56).makeGraphic(FlxG.width, 386, 0xFFF9CF51);
-		bgSprite = new FlxSprite(0, 56);
-		bgSprite.antialiasing = ClientPrefs.data.antialiasing;
+		var ui_tex = Paths.getSparrowAtlas('menus/storymenu/campaign_menu_UI_assets');
 
-		weekThing = new MenuItem(0, bgSprite.y + 396, weekFileName);
+		fire = new FlxSprite(0, 0);
+		fire.antialiasing = ClientPrefs.data.antialiasing;
+		fire.frames = Paths.getSparrowAtlas('menus/storymenu/MenuFire');
+		fire.animation.addByPrefix('idle', "BURNN", 12, true);
+		fire.animation.play('idle');
+		fire.screenCenter();
+
+		lightning = new FlxSprite(0, 0);
+		lightning.antialiasing = ClientPrefs.data.antialiasing;
+		lightning.frames = Paths.getSparrowAtlas('menus/storymenu/lightning');
+		lightning.animation.addByPrefix('idle', "lightning loop", 24, true);
+		lightning.animation.addByPrefix('confirm', "lighting select", 24, false);
+		lightning.animation.play('idle');
+		lightning.screenCenter();
+
+		vs = new FlxSprite(0, 0);
+		vs.antialiasing = ClientPrefs.data.antialiasing;
+		vs.frames = Paths.getSparrowAtlas('menus/storymenu/vs');
+		vs.animation.addByPrefix('idle', "vs idle", 24, true);
+		vs.animation.addByPrefix('confirm', "vs select", 24, false);
+		vs.animation.play('idle');
+		vs.screenCenter();
+
+		var campBarsYeah:FlxSprite = new FlxSprite(0, 0).loadGraphic(Paths.image('menus/storymenu/campeign bars'));
+		campBarsYeah.antialiasing = ClientPrefs.data.antialiasing;
+
+		var campBarsYeahh:FlxSprite = new FlxSprite(0, 0).loadGraphic(Paths.image('menus/storymenu/campeign barss'));
+		campBarsYeahh.antialiasing = ClientPrefs.data.antialiasing;
+
+		weekThing = new MenuItem(0, 552, weekFileName);
 		weekThing.y += weekThing.height + 20;
 		weekThing.antialiasing = ClientPrefs.data.antialiasing;
-		add(weekThing);
-
-		var blackBarThingie:FlxSprite = new FlxSprite().makeGraphic(FlxG.width, 56, FlxColor.BLACK);
-		add(blackBarThingie);
+		
+		add(fire);
+		add(lightning);
+		add(vs);
 		
 		grpWeekCharacters = new FlxTypedGroup<MenuCharacter>();
 		
@@ -63,7 +92,6 @@ class WeekEditorState extends MusicBeatState implements PsychUIEventHandler.Psyc
 		lock.animation.addByPrefix('lock', 'lock');
 		lock.animation.play('lock');
 		lock.antialiasing = ClientPrefs.data.antialiasing;
-		add(lock);
 		
 		missingFileText = new FlxText(0, 0, FlxG.width, "");
 		missingFileText.setFormat(Paths.font("vcr.ttf"), 24, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
@@ -79,19 +107,19 @@ class WeekEditorState extends MusicBeatState implements PsychUIEventHandler.Psyc
 			grpWeekCharacters.add(weekCharacterThing);
 		}
 
-		add(bgYellow);
-		add(bgSprite);
 		add(grpWeekCharacters);
+		add(campBarsYeah);
 
-		var tracksSprite:FlxSprite = new FlxSprite(FlxG.width * 0.07, bgSprite.y + 435).loadGraphic(Paths.image('Menu_Tracks'));
-		tracksSprite.antialiasing = ClientPrefs.data.antialiasing;
-		add(tracksSprite);
+		add(weekThing);
+		add(lock);
 
-		txtTracklist = new FlxText(FlxG.width * 0.05, tracksSprite.y + 60, 0, "", 32);
+		txtTracklist = new FlxText(FlxG.width * 0.05, 541, 0, "", 42);
 		txtTracklist.alignment = CENTER;
 		txtTracklist.font = Paths.font("vcr.ttf");
-		txtTracklist.color = 0xFFe55777;
+		txtTracklist.color = 0xffffffff;
 		add(txtTracklist);
+
+		add(campBarsYeahh);
 		add(txtWeekTitle);
 
 		addEditorBox();
@@ -131,7 +159,6 @@ class WeekEditorState extends MusicBeatState implements PsychUIEventHandler.Psyc
 	}
 
 	var songsInputText:PsychUIInputText;
-	var backgroundInputText:PsychUIInputText;
 	var displayNameInputText:PsychUIInputText;
 	var weekNameInputText:PsychUIInputText;
 	var weekFileInputText:PsychUIInputText;
@@ -153,8 +180,7 @@ class WeekEditorState extends MusicBeatState implements PsychUIEventHandler.Psyc
 		boyfriendInputText = new PsychUIInputText(opponentInputText.x + 75, opponentInputText.y, 70, '', 8);
 		girlfriendInputText = new PsychUIInputText(boyfriendInputText.x + 75, opponentInputText.y, 70, '', 8);
 
-		backgroundInputText = new PsychUIInputText(10, opponentInputText.y + 40, 120, '', 8);
-		displayNameInputText = new PsychUIInputText(10, backgroundInputText.y + 60, 200, '', 8);
+		displayNameInputText = new PsychUIInputText(10, opponentInputText.y + 100, 200, '', 8);
 		weekNameInputText = new PsychUIInputText(10, displayNameInputText.y + 60, 150, '', 8);
 		weekFileInputText = new PsychUIInputText(10, weekNameInputText.y + 40, 100, '', 8);
 		reloadWeekThing();
@@ -168,7 +194,6 @@ class WeekEditorState extends MusicBeatState implements PsychUIEventHandler.Psyc
 
 		tab_group.add(new FlxText(songsInputText.x, songsInputText.y - 18, 0, 'Songs:'));
 		tab_group.add(new FlxText(opponentInputText.x, opponentInputText.y - 18, 0, 'Characters:'));
-		tab_group.add(new FlxText(backgroundInputText.x, backgroundInputText.y - 18, 0, 'Background Asset:'));
 		tab_group.add(new FlxText(displayNameInputText.x, displayNameInputText.y - 18, 0, 'Display Name:'));
 		tab_group.add(new FlxText(weekNameInputText.x, weekNameInputText.y - 18, 0, 'Week Name (for Reset Score Menu):'));
 		tab_group.add(new FlxText(weekFileInputText.x, weekFileInputText.y - 18, 0, 'Week File:'));
@@ -177,7 +202,6 @@ class WeekEditorState extends MusicBeatState implements PsychUIEventHandler.Psyc
 		tab_group.add(opponentInputText);
 		tab_group.add(boyfriendInputText);
 		tab_group.add(girlfriendInputText);
-		tab_group.add(backgroundInputText);
 
 		tab_group.add(displayNameInputText);
 		tab_group.add(weekNameInputText);
@@ -229,7 +253,6 @@ class WeekEditorState extends MusicBeatState implements PsychUIEventHandler.Psyc
 			weekString += ', ' + weekFile.songs[i][0];
 		}
 		songsInputText.text = weekString;
-		backgroundInputText.text = weekFile.weekBackground;
 		displayNameInputText.text = weekFile.storyName;
 		weekNameInputText.text = weekFile.weekName;
 		weekFileInputText.text = weekFileName;
@@ -251,7 +274,6 @@ class WeekEditorState extends MusicBeatState implements PsychUIEventHandler.Psyc
 		hiddenUntilUnlockCheckbox.checked = weekFile.hiddenUntilUnlocked;
 		hiddenUntilUnlockCheckbox.alpha = 0.4 + 0.6 * (lockedCheckbox.checked ? 1 : 0);
 
-		reloadBG();
 		reloadWeekThing();
 		updateText();
 	}
@@ -283,21 +305,23 @@ class WeekEditorState extends MusicBeatState implements PsychUIEventHandler.Psyc
 	}
 
 	function reloadBG() {
-		bgSprite.visible = true;
+		// bgSprite.visible = true;
+		/*
 		var assetName:String = weekFile.weekBackground;
 
 		var isMissing:Bool = true;
 		if(assetName != null && assetName.length > 0) {
 			if( #if MODS_ALLOWED FileSystem.exists(Paths.modsImages('menubackgrounds/menu_' + assetName)) || #end
 			Assets.exists(Paths.getPath('images/menubackgrounds/menu_' + assetName + '.png', IMAGE), IMAGE)) {
-				bgSprite.loadGraphic(Paths.image('menubackgrounds/menu_' + assetName));
+				// bgSprite.loadGraphic(Paths.image('menubackgrounds/menu_' + assetName));
 				isMissing = false;
 			}
 		}
 
 		if(isMissing) {
-			bgSprite.visible = false;
+			// bgSprite.visible = false;
 		}
+		*/
 	}
 
 	function reloadWeekThing() {
@@ -342,10 +366,6 @@ class WeekEditorState extends MusicBeatState implements PsychUIEventHandler.Psyc
 				weekFile.weekCharacters[2] = girlfriendInputText.text.trim();
 				unsavedProgress = true;
 				updateText();
-			} else if(sender == backgroundInputText) {
-				weekFile.weekBackground = backgroundInputText.text.trim();
-				unsavedProgress = true;
-				reloadBG();
 			} else if(sender == displayNameInputText) {
 				weekFile.storyName = displayNameInputText.text.trim();
 				unsavedProgress = true;

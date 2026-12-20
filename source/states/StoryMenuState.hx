@@ -114,21 +114,19 @@ class StoryMenuState extends MusicBeatState
 		campBarsYeahh.antialiasing = ClientPrefs.data.antialiasing;
 
 		grpWeekText = new FlxTypedGroup<MenuItem>();
-		add(grpWeekText);
 
 		grpWeekCharacters = new FlxTypedGroup<MenuCharacter>();
 
 		grpLocks = new FlxTypedGroup<FlxSprite>();
-		add(grpLocks);
 
 		difficultySelectors = new FlxGroup();
-		add(difficultySelectors);
 
 		// add(bgYellow);
 		add(fire);
 		add(lightning);
 		add(vs);
-		add(campBarsYeah);
+		
+		add(grpLocks);
 
 		var num:Int = 0;
 		var itemTargetY:Float = 0;
@@ -140,7 +138,7 @@ class StoryMenuState extends MusicBeatState
 			{
 				loadedWeeks.push(weekFile);
 				WeekData.setDirectoryFromWeek(weekFile);
-				var weekThing:MenuItem = new MenuItem(0, 452, WeekData.weeksList[i]);
+				var weekThing:MenuItem = new MenuItem(0, 552, WeekData.weeksList[i]);
 				weekThing.y += ((weekThing.height + 20) * num);
 				weekThing.ID = num;
 				weekThing.targetY = itemTargetY;
@@ -175,6 +173,9 @@ class StoryMenuState extends MusicBeatState
 		}
 
 		add(grpWeekCharacters);
+		add(campBarsYeah);
+		add(difficultySelectors);
+		add(grpWeekText);
 
 		leftArrow = new FlxSprite(850, grpWeekText.members[0].y + 10);
 		leftArrow.antialiasing = ClientPrefs.data.antialiasing;
@@ -316,7 +317,7 @@ class StoryMenuState extends MusicBeatState
 		
 		var offY:Float = grpWeekText.members[curWeek].targetY;
 		for (num => item in grpWeekText.members)
-			item.y = FlxMath.lerp(item.targetY - offY + 480, item.y, Math.exp(-elapsed * 10.2));
+			item.y = FlxMath.lerp(item.targetY - offY + 580, item.y, Math.exp(-elapsed * 10.2));
 
 		for (num => lock in grpLocks.members)
 			lock.y = grpWeekText.members[lock.ID].y + grpWeekText.members[lock.ID].height/2 - lock.height/2;
@@ -456,18 +457,21 @@ class StoryMenuState extends MusicBeatState
 		var unlocked:Bool = !weekIsLocked(leWeek.fileName);
 		for (num => item in grpWeekText.members)
 		{
-			item.alpha = 0.6;
+			item.alpha = 0;
 			if (num - curWeek == 0 && unlocked)
 				item.alpha = 1;
 		}
 
 		// bgSprite.visible = true;
+		/*
 		var assetName:String = leWeek.weekBackground;
 		if(assetName == null || assetName.length < 1) {
 			// bgSprite.visible = false;
 		} else {
 			// bgSprite.loadGraphic(Paths.image('menubackgrounds/menu_' + assetName));
 		}
+		*/
+		
 		PlayState.storyWeek = curWeek;
 
 		Difficulty.loadFromWeek();

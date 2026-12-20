@@ -9,7 +9,6 @@ typedef WeekFile =
 	// JSON variables
 	var songs:Array<Dynamic>;
 	var weekCharacters:Array<String>;
-	var weekBackground:String;
 	var weekBefore:String;
 	var storyName:String;
 	var weekName:String;
@@ -28,7 +27,6 @@ class WeekData {
 	// JSON variables
 	public var songs:Array<Dynamic>;
 	public var weekCharacters:Array<String>;
-	public var weekBackground:String;
 	public var weekBefore:String;
 	public var storyName:String;
 	public var weekName:String;
@@ -44,11 +42,10 @@ class WeekData {
 		var weekFile:WeekFile = {
 			songs: [["Bopeebo", "face", [146, 113, 253]], ["Fresh", "face", [146, 113, 253]], ["Dad Battle", "face", [146, 113, 253]]],
 			#if BASE_GAME_FILES
-			weekCharacters: ['dad', 'bf', 'gf'],
+			weekCharacters: ['dad', 'bf', ''],
 			#else
-			weekCharacters: ['bf', 'bf', 'gf'],
+			weekCharacters: ['gf', 'bf', ''],
 			#end
-			weekBackground: 'stage',
 			weekBefore: 'tutorial',
 			storyName: 'Your New Week',
 			weekName: 'Custom Week',

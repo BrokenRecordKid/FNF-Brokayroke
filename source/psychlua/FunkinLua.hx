@@ -756,10 +756,17 @@ class FunkinLua {
 			}
 
 			if(PlayState.isStoryMode)
-				MusicBeatState.switchState(new StoryMenuState());
+				if(ClientPrefs.data.stickerTransition == true) {
+					FlxG.state.openSubState(new StickerTransitionSubState(new StoryMenuState()));
+				} else {
+					MusicBeatState.switchState(new StoryMenuState());
+				}
 			else
-				MusicBeatState.switchState(new FreeplayState());
-
+				if(ClientPrefs.data.stickerTransition == true) {
+					FlxG.state.openSubState(new StickerTransitionSubState(new FreeplayState()));
+				} else {
+					MusicBeatState.switchState(new FreeplayState());
+				}
 			#if DISCORD_ALLOWED DiscordClient.resetClientID(); #end
 
 			FlxG.sound.playMusic(Paths.music('freakyMenu'));

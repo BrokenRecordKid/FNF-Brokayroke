@@ -25,12 +25,15 @@ typedef TitleData =
 	var titlex:Float;
 	var titley:Float;
 	var titlescale:Float;
+	var titlecenter:Bool;
 	var startx:Float;
 	var starty:Float;
 	var startscale:Float;
+	var startcenter:Bool;
 	var characterx:Float;
 	var charactery:Float;
 	var characterscale:Float;
+	var charactercenter:Bool;
 	var backgroundSprite:String;
 	var bpm:Float;
 	
@@ -203,10 +206,14 @@ class TitleState extends MusicBeatState
 
 	// JSON data
 
-	var characterPosition:FlxPoint = FlxPoint.get(512, 40);
-	var logoPosition:FlxPoint = FlxPoint.get(-150, -100);
-	var enterPosition:FlxPoint = FlxPoint.get(100, 576);
+	var characterPosition:FlxPoint = FlxPoint.get(512, 10);
+	var logoPosition:FlxPoint = FlxPoint.get(-150, 5);
+	var enterPosition:FlxPoint = FlxPoint.get(140, 615);
 	
+	var characterCenter:Bool = true;
+	var logoCenter:Bool = true;
+	var enterCenter:Bool = false;
+
 	var useIdle:Bool = false;
 	var musicBPM:Float = 102;
 	var danceLeftFrames:Array<Int> = [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29];
@@ -232,6 +239,14 @@ class TitleState extends MusicBeatState
 					characterScale = titleJSON.characterscale;
 					logoScale = titleJSON.titlescale;
 					enterScale = titleJSON.startscale;
+
+					var characterCenter:Bool = true;
+					var logoCenter:Bool = true;
+					var enterCenter:Bool = false;
+
+					characterCenter = (titleJSON.charactercenter == true);
+					logoCenter = (titleJSON.titlecenter == true);
+					enterCenter = (titleJSON.startcenter == true);
 
 					useIdle = (titleJSON.idle == true);
 	

@@ -1,35 +1,20 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<TextureAtlas imagePath="Menu_GF.png">
-	<!-- Created with Adobe Animate version 21.0.1.37179 -->
-	<!-- http://www.adobe.com/products/animate.html -->
-	<SubTexture name="M GF Idle0000" x="4" y="4" width="340" height="308" pivotX="0" pivotY="5.4" frameX="0" frameY="-5" frameWidth="340" frameHeight="313"/>
-	<SubTexture name="M GF Idle0001" x="348" y="4" width="340" height="308" frameX="0" frameY="-5" frameWidth="340" frameHeight="313"/>
-	<SubTexture name="M GF Idle0002" x="692" y="4" width="340" height="310" frameX="0" frameY="-3" frameWidth="340" frameHeight="313"/>
-	<SubTexture name="M GF Idle0003" x="692" y="4" width="340" height="310" frameX="0" frameY="-3" frameWidth="340" frameHeight="313"/>
-	<SubTexture name="M GF Idle0004" x="692" y="4" width="340" height="310" frameX="0" frameY="-3" frameWidth="340" frameHeight="313"/>
-	<SubTexture name="M GF Idle0005" x="1036" y="4" width="340" height="310" frameX="0" frameY="-3" frameWidth="340" frameHeight="313"/>
-	<SubTexture name="M GF Idle0006" x="1036" y="4" width="340" height="310" frameX="0" frameY="-3" frameWidth="340" frameHeight="313"/>
-	<SubTexture name="M GF Idle0007" x="1036" y="4" width="340" height="310" frameX="0" frameY="-3" frameWidth="340" frameHeight="313"/>
-	<SubTexture name="M GF Idle0008" x="1380" y="4" width="340" height="310" frameX="0" frameY="-3" frameWidth="340" frameHeight="313"/>
-	<SubTexture name="M GF Idle0009" x="1380" y="4" width="340" height="310" frameX="0" frameY="-3" frameWidth="340" frameHeight="313"/>
-	<SubTexture name="M GF Idle0010" x="4" y="318" width="338" height="307" frameX="-1" frameY="-6" frameWidth="340" frameHeight="313"/>
-	<SubTexture name="M GF Idle0011" x="346" y="318" width="340" height="307" frameX="0" frameY="-6" frameWidth="340" frameHeight="313"/>
-	<SubTexture name="M GF Idle0012" x="690" y="318" width="340" height="306" frameX="0" frameY="-7" frameWidth="340" frameHeight="313"/>
-	<SubTexture name="M GF Idle0013" x="1034" y="318" width="340" height="306" frameX="0" frameY="-7" frameWidth="340" frameHeight="313"/>
-	<SubTexture name="M GF Idle0014" x="1378" y="318" width="340" height="308" frameX="0" frameY="-5" frameWidth="340" frameHeight="313"/>
-	<SubTexture name="M GF Idle0015" x="4" y="630" width="340" height="308" frameX="0" frameY="-5" frameWidth="340" frameHeight="313"/>
-	<SubTexture name="M GF Idle0016" x="348" y="630" width="340" height="308" frameX="0" frameY="-5" frameWidth="340" frameHeight="313"/>
-	<SubTexture name="M GF Idle0017" x="692" y="630" width="340" height="313"/>
-	<SubTexture name="M GF Idle0018" x="692" y="630" width="340" height="313"/>
-	<SubTexture name="M GF Idle0019" x="692" y="630" width="340" height="313"/>
-	<SubTexture name="M GF Idle0020" x="1036" y="630" width="340" height="313"/>
-	<SubTexture name="M GF Idle0021" x="1036" y="630" width="340" height="313"/>
-	<SubTexture name="M GF Idle0022" x="1036" y="630" width="340" height="313"/>
-	<SubTexture name="M GF Idle0023" x="1380" y="630" width="340" height="313"/>
-	<SubTexture name="M GF Idle0024" x="1380" y="630" width="340" height="313"/>
-	<SubTexture name="M GF Idle0025" x="4" y="947" width="340" height="308" frameX="0" frameY="-5" frameWidth="340" frameHeight="313"/>
-	<SubTexture name="M GF Idle0026" x="4" y="947" width="340" height="308" frameX="0" frameY="-5" frameWidth="340" frameHeight="313"/>
-	<SubTexture name="M GF Idle0027" x="348" y="947" width="340" height="308" frameX="0" frameY="-5" frameWidth="340" frameHeight="313"/>
-	<SubTexture name="M GF Idle0028" x="692" y="947" width="340" height="308" frameX="0" frameY="-5" frameWidth="340" frameHeight="313"/>
-	<SubTexture name="M GF Idle0029" x="1036" y="947" width="340" height="308" frameX="0" frameY="-5" frameWidth="340" frameHeight="313"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Created with Heroic Packer v0.1.7 https://heroicpacker.heroeyad.dev/
+-->
+<TextureAtlas imagePath="Menu_GF.png" width="2989" height="671" spritePadding="10" borderPadding="1" scale="0.9">
+	<SubTexture name="idle0000" x="1" y="1" width="595" height="665" frameX="-154" frameY="-211" frameWidth="1728" frameHeight="972"/>
+	<SubTexture name="idle0001" x="1" y="1" width="595" height="665" frameX="-154" frameY="-211" frameWidth="1728" frameHeight="972"/>
+	<SubTexture name="idle0002" x="606" y="1" width="593" height="667" frameX="-155" frameY="-212" frameWidth="1728" frameHeight="972"/>
+	<SubTexture name="idle0003" x="606" y="1" width="593" height="667" frameX="-155" frameY="-212" frameWidth="1728" frameHeight="972"/>
+	<SubTexture name="idle0004" x="1805" y="1" width="590" height="668" frameX="-158" frameY="-203" frameWidth="1728" frameHeight="972"/>
+	<SubTexture name="idle0005" x="1805" y="1" width="590" height="668" frameX="-158" frameY="-203" frameWidth="1728" frameHeight="972"/>
+	<SubTexture name="idle0006" x="1209" y="1" width="586" height="667" frameX="-159" frameY="-203" frameWidth="1728" frameHeight="972"/>
+	<SubTexture name="idle0007" x="1209" y="1" width="586" height="667" frameX="-159" frameY="-203" frameWidth="1728" frameHeight="972"/>
+	<SubTexture name="idle0008" x="2405" y="1" width="583" height="669" frameX="-161" frameY="-203" frameWidth="1728" frameHeight="972"/>
+	<SubTexture name="idle0009" x="2405" y="1" width="583" height="669" frameX="-161" frameY="-203" frameWidth="1728" frameHeight="972"/>
+	<SubTexture name="idle0010" x="2405" y="1" width="583" height="669" frameX="-161" frameY="-203" frameWidth="1728" frameHeight="972"/>
+	<SubTexture name="idle0011" x="2405" y="1" width="583" height="669" frameX="-161" frameY="-203" frameWidth="1728" frameHeight="972"/>
+	<SubTexture name="idle0012" x="2405" y="1" width="583" height="669" frameX="-161" frameY="-203" frameWidth="1728" frameHeight="972"/>
+	<SubTexture name="idle0013" x="2405" y="1" width="583" height="669" frameX="-161" frameY="-203" frameWidth="1728" frameHeight="972"/>
 </TextureAtlas>

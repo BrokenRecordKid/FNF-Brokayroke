@@ -55,6 +55,7 @@ enum abstract ChartingTheme(String)
 	var DEFAULT = 'default';
 	var VSLICE = 'vslice';
 	var CUSTOM = 'custom';
+	var BRK = 'brk';
 }
 
 enum abstract WaveformTarget(String)
@@ -559,6 +560,10 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 				bg.color = CoolUtil.colorFromString(chartEditorSave.data.customBgColor);
 				gridColors = [CoolUtil.colorFromString(chartEditorSave.data.customGridColors[0]), CoolUtil.colorFromString(chartEditorSave.data.customGridColors[1])];
 				gridColorsOther = [CoolUtil.colorFromString(chartEditorSave.data.customNextGridColors[0]), CoolUtil.colorFromString(chartEditorSave.data.customNextGridColors[1])];
+			case BRK:
+				bg.color = 0xFF0066CC;
+				gridColors = [0xFFFFD000, 0xFFFFADAD];
+				gridColorsOther = [0xFFFFA200, 0xFFF02B20];
 			default:
 				bg.color = 0xFF303030;
 				gridColors = [0xFFDFDFDF, 0xFFBFBFBF];
@@ -4445,6 +4450,14 @@ class ChartingState extends MusicBeatState implements PsychUIEventHandler.PsychU
 					btn.cameras = state.cameras;
 					state.add(btn);
 
+					btnY += 60;
+					var btn:PsychUIButton = new PsychUIButton(0, btnY, 'BRK', changeTheme.bind(BRK));
+					btn.screenCenter(X);
+					// btn.x -= 180;
+					btn.cameras = state.cameras;
+					state.add(btn);
+
+					btnY -= 60;
 					var customBgC:String = '303030';
 					if(chartEditorSave.data.customBgColor != null)
 						customBgC = chartEditorSave.data.customBgColor;

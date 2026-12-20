@@ -1,0 +1,45 @@
+{
+	"songs": [
+		[
+			"Brawn",
+			"chop",
+			[
+				57,
+				40,
+				211
+			]
+		],
+		[
+			"Smarts",
+			"snap",
+			[
+				164,
+				18,
+				72
+			]
+		],
+		[
+			"Toon Tussle",
+			"chop",
+			[
+				57,
+				40,
+				211
+			]
+		]
+	],
+	"hiddenUntilUnlocked": false,
+	"hideFreeplay": false,
+	"weekBackground": "stage",
+	"difficulties": "Normal",
+	"weekCharacters": [
+		"dad",
+		"bf",
+		""
+	],
+	"storyName": "Allergic 2 Whimsy!",
+	"weekName": "Allergic 2 Whimsy!",
+	"hideStoryMode": false,
+	"weekBefore": "week-brk",
+	"startUnlocked": true
+}

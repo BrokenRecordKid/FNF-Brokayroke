@@ -16,17 +16,21 @@ class MenuCharacterEditorState extends MusicBeatState implements PsychUIEventHan
 	var grpWeekCharacters:FlxTypedGroup<MenuCharacter>;
 	var characterFile:MenuCharacterFile = null;
 	var txtOffsets:FlxText;
-	var defaultCharacters:Array<String> = ['dad', 'bf', 'gf'];
+	var defaultCharacters:Array<String> = ['dad', 'bf', ''];
 	var unsavedProgress:Bool = false;
+
+	var fire:FlxSprite;
+	var lightning:FlxSprite;
+	var vs:FlxSprite;
 
 	override function create() {
 		characterFile =
 		{
 			image: 'Menu_Dad',
 			scale: 1,
-			position: [0, 0],
-			idle_anim: 'M Dad Idle',
-			confirm_anim: 'M Dad Idle',
+			position: [410, 210],
+			idle_anim: 'idle0',
+			confirm_anim: 'idle0',
 			flipX: false,
 			antialiasing: true
 		};
@@ -45,8 +49,42 @@ class MenuCharacterEditorState extends MusicBeatState implements PsychUIEventHan
 			grpWeekCharacters.add(weekCharacterThing);
 		}
 
-		add(new FlxSprite(0, 56).makeGraphic(FlxG.width, 386, 0xFFF9CF51));
+		// add(new FlxSprite(0, 56).makeGraphic(FlxG.width, 386, 0xFFF9CF51));
+		fire = new FlxSprite(0, 0);
+		fire.antialiasing = ClientPrefs.data.antialiasing;
+		fire.frames = Paths.getSparrowAtlas('menus/storymenu/MenuFire');
+		fire.animation.addByPrefix('idle', "BURNN", 12, true);
+		fire.animation.play('idle');
+		fire.screenCenter();
+
+		lightning = new FlxSprite(0, 0);
+		lightning.antialiasing = ClientPrefs.data.antialiasing;
+		lightning.frames = Paths.getSparrowAtlas('menus/storymenu/lightning');
+		lightning.animation.addByPrefix('idle', "lightning loop", 24, true);
+		lightning.animation.addByPrefix('confirm', "lighting select", 24, false);
+		lightning.animation.play('idle');
+		lightning.screenCenter();
+
+		vs = new FlxSprite(0, 0);
+		vs.antialiasing = ClientPrefs.data.antialiasing;
+		vs.frames = Paths.getSparrowAtlas('menus/storymenu/vs');
+		vs.animation.addByPrefix('idle', "vs idle", 24, true);
+		vs.animation.addByPrefix('confirm', "vs select", 24, false);
+		vs.animation.play('idle');
+		vs.screenCenter();
+
+		var campBarsYeah:FlxSprite = new FlxSprite(0, 0).loadGraphic(Paths.image('menus/storymenu/campeign bars'));
+		campBarsYeah.antialiasing = ClientPrefs.data.antialiasing;
+
+		var campBarsYeahh:FlxSprite = new FlxSprite(0, 0).loadGraphic(Paths.image('menus/storymenu/campeign barss'));
+		campBarsYeahh.antialiasing = ClientPrefs.data.antialiasing;
+
+		add(fire);
+		add(lightning);
+		add(vs);
 		add(grpWeekCharacters);
+		add(campBarsYeah);
+		add(campBarsYeahh);
 
 		txtOffsets = new FlxText(20, 10, 0, "[0, 0]", 32);
 		txtOffsets.setFormat(Paths.font("vcr.ttf"), 32, FlxColor.WHITE, CENTER);

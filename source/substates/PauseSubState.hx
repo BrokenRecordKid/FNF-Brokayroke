@@ -307,7 +307,11 @@ class PauseSubState extends MusicBeatSubstate
 					PlayState.instance.paused = true; // For lua
 					PlayState.instance.vocals.volume = 0;
 					PlayState.instance.canResync = false;
-					MusicBeatState.switchState(new OptionsState());
+					if(ClientPrefs.data.stickerTransition == true) {
+						openSubState(new StickerTransitionSubState(new OptionsState()));
+					} else {
+						MusicBeatState.switchState(new OptionsState());
+					}
 					if(ClientPrefs.data.pauseMusic != 'None')
 					{
 						FlxG.sound.playMusic(Paths.music(Paths.formatToSongPath(ClientPrefs.data.pauseMusic)), pauseMusic.volume);

@@ -180,7 +180,7 @@ class VisualsSettingsSubState extends BaseOptionsMenu
 			'smoothHealthbar',
 			BOOL);
 		addOption(option);
-
+		
 		super();
 		add(notes);
 		add(splashes);

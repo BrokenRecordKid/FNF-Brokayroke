@@ -1,0 +1,9 @@
+{
+	"idle_anim": "idle0",
+	"antialiasing": true,
+	"confirm_anim": "idle0",
+	"position": [410, 210],
+	"scale": 1,
+	"flipX": false,
+	"image": "Menu_Dad"
+}

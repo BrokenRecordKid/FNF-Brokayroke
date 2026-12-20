@@ -1,0 +1,24 @@
+{
+	"speed": 2.4,
+	"stage": "busStop",
+	"player1": "bf-brk",
+	"player2": "bf",
+	"events": [],
+	"notes": [
+		{
+			"gfSection": false,
+			"altAnim": false,
+			"sectionNotes": [],
+			"bpm": 150,
+			"sectionBeats": 4,
+			"changeBPM": false,
+			"mustHitSection": true
+		}
+	],
+	"gfVersion": "gf-brk",
+	"format": "psych_v1",
+	"bpm": 180,
+	"needsVoices": true,
+	"song": "Brawn",
+	"offset": 0
+}
