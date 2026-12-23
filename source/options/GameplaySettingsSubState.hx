@@ -116,6 +116,12 @@ class GameplaySettingsSubState extends BaseOptionsMenu
 		option.changeValue = 0.1;
 		addOption(option);
 
+		var option:Option = new Option('Developer Mode',
+			'If checked, enables debug features',
+			'debugModeYeah',
+			BOOL);
+		addOption(option);
+
 		super();
 	}
 

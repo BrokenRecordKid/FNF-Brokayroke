@@ -1708,6 +1708,8 @@ class PlayState extends MusicBeatState
 		else FlxG.camera.followLerp = 0;
 		callOnScripts('onUpdate', [elapsed]);
 
+		allowDebugKeys = ClientPrefs.data.debugModeYeah;
+
 		super.update(elapsed);
 
 		setOnScripts('curDecStep', curDecStep);

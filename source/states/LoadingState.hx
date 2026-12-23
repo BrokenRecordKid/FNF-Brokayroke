@@ -268,6 +268,9 @@ class LoadingState extends MusicBeatState
 				chop.animation.play('boop');
 				chop.y = 55;
 				chop.scale.y = 1.2;
+
+				#if ACHIEVEMENTS_ALLOWED Achievements.unlock('chop_easter_egg'); #end
+
 				if (chop.scale.y >= 1.2) {
 					FlxTween.tween(chop, {"y": 12}, 0.25, {ease: FlxEase.quadOut});
 					FlxTween.tween(chop, {"scale.y": 1}, 0.5, {ease: FlxEase.quadOut});

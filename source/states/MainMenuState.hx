@@ -113,6 +113,8 @@ class MainMenuState extends MusicBeatState
 
 		#if ACHIEVEMENTS_ALLOWED
 		// Unlocks "Freaky on a Friday Night" achievement if it's a Friday and between 18:00 PM and 23:59 PM
+		Achievements.unlock('brokayroke_play');
+
 		var leDate = Date.now();
 		if (leDate.getDay() == 5 && leDate.getHours() >= 18)
 			Achievements.unlock('friday_night_play');
@@ -348,9 +350,11 @@ class MainMenuState extends MusicBeatState
 			#if desktop
 			if (controls.justPressed('debug_1'))
 			{
-				selectedSomethin = true;
-				FlxG.mouse.visible = false;
-				MusicBeatState.switchState(new MasterEditorMenu());
+				if (ClientPrefs.data.debugModeYeah == true) {
+					selectedSomethin = true;
+					FlxG.mouse.visible = false;
+					MusicBeatState.switchState(new MasterEditorMenu());
+				}
 			}
 			#end
 		}

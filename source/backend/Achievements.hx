@@ -32,7 +32,12 @@ enum abstract AchievementOp(String)
 class Achievements {
 	public static function init()
 	{
+		createAchievement('brokayroke_play',		{name: "Karaoke Night!", description: "Play Broken Record Kid's Karaoke Night!", hidden: true});
 		createAchievement('friday_night_play',		{name: "Freaky on a Friday Night", description: "Play on a Friday... Night.", hidden: true});
+		createAchievement('week-brk_nomiss',			{name: "Break the Record! (Kid)", description: "Beat Broken Record Kid's Week on Hard with no Misses."});
+		createAchievement('week-whimsy_nomiss',			{name: "Whimsy-Tolerant!", description: "Beat Week Whimsy on Hard with no Misses."});
+		createAchievement('week-eediot_nomiss',			{name: "You... not an Eediot?", description: "Beat Week Eediot on Hard with no Misses."});
+
 		#if BASE_GAME_FILES
 		createAchievement('week1_nomiss',			{name: "She Calls Me Daddy Too", description: "Beat Week 1 on Hard with no Misses."});
 		createAchievement('week2_nomiss',			{name: "No More Tricks", description: "Beat Week 2 on Hard with no Misses."});
@@ -55,8 +60,8 @@ class Achievements {
 		#if BASE_GAME_FILES
 		createAchievement('debugger',				{name: "Debugger", description: "Beat the \"Test\" Stage from the Chart Editor.", hidden: true});
 		#end
-		#if (TITLE_SCREEN_EASTER_EGG || BROKARYOKE_WATERMARKS)
-		createAchievement('pessy_easter_egg',		{name: "Engine Gal Pal", description: "Teehee, you found me~!", hidden: true});
+		#if (BROKARYOKE_WATERMARKS)
+		createAchievement('chop_easter_egg',		{name: "Corgalicious!", description: "Huh? Oh. Hey there scamp!", hidden: true});
 		#end
 
 		//dont delete this thing below

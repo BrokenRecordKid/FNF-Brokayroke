@@ -1940,5 +1940,6 @@
 	"stage": "busStop",
 	"needsVoices": true,
 	"bpm": 155,
-	"album": null
+	"album": null,
+	"luaHUD": "ludum-record"
 }

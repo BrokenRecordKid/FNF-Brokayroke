@@ -82,6 +82,7 @@ import states.TitleState;
 	public var smoothHealthbar:Bool = true;
 	public var healthAndTimeBars:String = 'Default';
 	public var moddedHUD:Bool = true;
+	public var debugModeYeah:Bool = false;
 }
 
 class ClientPrefs {

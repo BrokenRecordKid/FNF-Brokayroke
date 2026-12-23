@@ -1,13 +1,11 @@
 local currentUI = getPropertyFromClass('states.PlayState', 'stageUI')
 local psliceStickers = (type(changeTransStickers) == "function")
 
-function thatModSeting(Set)
-    return getModSetting(Set, "Broken Record Kid's Karaoke Night")
-end
-
 function onCreate()    
     if moddedHUD then
-        addLuaScript('scripts/brokaryoke/ui/ludum-record.lua', false)
+        if luaHUD == 'ludum-record' then
+            addLuaScript('scripts/brokaryoke/ui/ludum-record.lua', false)
+        end
     end
 
     if songPath == 'garrulous' then

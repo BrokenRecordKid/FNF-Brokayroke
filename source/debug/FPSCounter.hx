@@ -5,6 +5,7 @@ import openfl.text.TextField;
 import openfl.text.TextFormat;
 import openfl.system.System;
 import openfl.utils.Assets;
+import openfl.filters.GlowFilter;
 
 /**
 	The FPS class provides an easy-to-use monitor to display
@@ -37,6 +38,7 @@ class FPSCounter extends TextField
 		defaultTextFormat = new TextFormat(Assets.getFont("assets/fonts/vcr.ttf").fontName, 14, color);
  		autoSize = LEFT;
 		multiline = true;
+		filters = [new GlowFilter(0x000000, 25, 3, 3, 255, 127, false, false)];
 		text = "FPS: ";
 
 		times = [];
