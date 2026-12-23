@@ -160,6 +160,9 @@ class MainMenuState extends MusicBeatState
 
 		if (!selectedSomethin)
 		{
+			if (FlxG.keys.justPressed.G) {
+				MusicBeatState.switchState(new GalleryState());
+			}
 			if (controls.UI_UP_P)
 				changeItem(-1);
 

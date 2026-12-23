@@ -41,3 +41,4 @@ I hope you enjoy this demo!
 * Dsfan2 - [Psych Engine DS](https://github.com/Dsfan2/PsychEngineDS)
 * AmeIGuess - Inspired/Made the [Ludum Dare Icons, specifically the base game ones](https://x.com/AmeIGuess/status/20377326595861179296)
 * [Funkin' Beta](https://gamebanana.com/mods/461742) - Basically the Title Screen and Story Mode Menu Layout
+* SquidBowl - [Gallery Code](https://gamebanana.com/tools/13883)
