@@ -36,11 +36,11 @@ charting_mode: "Modo Charter"
 blueballed: "Broxadas: {1}"
 
 // Main Menu
-images/mainmenu/menu_story_mode: "images/pt-BR/mainmenu/menu_story_mode"
-images/mainmenu/menu_credits: "images/pt-BR/mainmenu/menu_credits"
+images/menus/mainmenu/menu_story_mode: "images/pt-BR/menus/mainmenu/menu_story_mode"
+images/menus/mainmenu/menu_credits: "images/pt-BR/menus/mainmenu/menu_credits"
 
 // Story Mode
-images/Menu_Tracks: "images/pt-BR/Menu_Tracks"
+images/Menu_Tracks: "images/pt-BR/menus/Menu_Tracks"
 week_score: "PONTUAÇÃO: {1}"
 
 storyname_week5: "NEVASCA VERMELHA"
@@ -69,7 +69,19 @@ reset_achievement: "Resetar Conquista:"
 yes: "Sim"
 no: "Não"
 
+
 // Achievements
+achievement_brokayroke_play: "Noite de Karaokê!"
+description_brokayroke_play: "Jogue Broken Record Kids Karaoke Night!"
+achievement_week-brk_nomiss: "Quebre o Recorde! (Criança)"
+description_week-brk_nomiss: "Complete a Broken Record Kid's Week no Modo Difícil e sem errar."
+achievement_week-whimsy_nomiss: "Tolerante a Excentricidades!"
+description_week-whimsy_nomiss: "Complete a Week Whimsy no Modo Difícil e sem errar."
+achievement_week-eediot_nomiss: "Você... não é um Eediot?"
+description_week-eediot_nomiss: "Complete a Week Eediot no Modo Difícil e sem errar."
+achievement_chop_easter_egg: "Corgalicioso!"
+description_chop_easter_egg: "Hã? Ah. E aí, danadinho!"
+
 achievement_friday_night_play: "Sextou"
 description_friday_night_play: "Jogue em uma noite... de Sexta."
 achievement_week1_nomiss: "Ela Também me Chama de Daddy"
@@ -187,6 +199,10 @@ setting_gpu_caching: "Caching na GPU"
 description_gpu_caching: "Se marcado, permite que a GPU seja usada para armazenar texturas, reduzindo uso da memória RAM.\nNão ligue isso se sua Placa de Vídeo é ruim."
 setting_framerate: "Taxa de Atualização"
 description_framerate: "Também chamado de "Framerate", preciso explicar?"
+setting_sticker_transitions: "Transições com Adesivos"
+description_sticker_transitions: "Se desmarcado, as transições de adesivos são desativadas."
+setting_modded_lua_huds: "HUDs em LUA Modificados"
+description_modded_lua_huds: "Se não estiver marcado, mantém a HUD padrão do Psych Engine para todas as músicas que possuem HUDs via scripts LUA."
 
 // Visuals Settings
 setting_note_skins: "Estilo de Notas"
@@ -230,6 +246,11 @@ setting_discord_rich_presence: "Discord Rich Presence"
 description_discord_rich_presence: "Desmarque esta caixa para evitar leaks acidentais do seu Mod,\nIsso irá esconder o que você está jogando para os outros."
 setting_combo_stacking: "Acúmulo de Combo"
 description_combo_stacking: "Se desmarcado, números de combo não irão empilhar\nao acertar uma nota, isso torna o jogo mais legível."
+setting_bar_skin: "Pele de Barra"
+description_bar_skin: "Selecione o visual de sua preferência para a barra de vida."
+setting_smooth_healthbar: "Barra de Saúde Suave"
+description_smooth_healthbar: "Se não for marcada, a movimentação da barra de vida permanecerá ágil, como no Psych Engine original."
+
 
 // Gameplay Settings
 setting_downscroll: "Downscroll"
@@ -258,6 +279,8 @@ setting_safe_frames: "Safe Frames"
 description_safe_frames: "Ajusta quanto tempo a mais ou a menos você terá\npara acertar uma nota mais cedo ou mais tarde."
 setting_sustains_as_one_note: "Notas Longas Fundidas"
 description_sustains_as_one_note: "Se marcado, notas longas não poderão ser acertadas se a principal não for acertada,\nalém de contar como um único erro."
+setting_developer_mode: "Modo Desenvolvedor"
+description_developer_mode: "Se marcado, habilita recursos de depuração"
 
 // Loading Screen
 now_loading: "Carregando{1}"
@@ -267,5 +290,5 @@ difficulty_easy: "Fácil"
 difficulty_normal: "Normal"
 difficulty_hard: "Difícil"
 
-images/menudifficulties/easy: "images/pt-BR/menudifficulties/easy"
-images/menudifficulties/hard: "images/pt-BR/menudifficulties/hard"
+images/menus/difficulties/easy: "images/pt-BR/menus/difficulties/easy"
+images/menus/difficulties/hard: "images/pt-BR/menus/difficulties/hard"

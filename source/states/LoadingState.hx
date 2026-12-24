@@ -146,44 +146,44 @@ class LoadingState extends MusicBeatState
 		#if BROKARYOKE_WATERMARKS // PSYCH LOADING SCREEN
 		FlxG.mouse.visible = true;
 		
-		var bg = new FlxSprite().loadGraphic(Paths.image('loading_screen/bg/desatbg'));
+		var bg = new FlxSprite().loadGraphic(Paths.image('menus/loading_screen/bg/desatbg'));
 		bg.antialiasing = ClientPrefs.data.antialiasing;
 		bg.screenCenter();
 		bg.color = 0xFF8900D8;
 		addBehindBar(bg);
 
-		whiteThings = new FlxSprite(0, 0).loadGraphic(Paths.image('loading_screen/bg/whitethings'));
+		whiteThings = new FlxSprite(0, 0).loadGraphic(Paths.image('menus/loading_screen/bg/whitethings'));
 		whiteThings.antialiasing = ClientPrefs.data.antialiasing;
 		whiteThings.scale.set(0.8, 0.8);
 		whiteThings.screenCenter();
 		addBehindBar(whiteThings);
 
-		colorThings = new FlxSprite(0, 0).loadGraphic(Paths.image('loading_screen/bg/desatcolorthings'));
+		colorThings = new FlxSprite(0, 0).loadGraphic(Paths.image('menus/loading_screen/bg/desatcolorthings'));
 		colorThings.antialiasing = ClientPrefs.data.antialiasing;
 		colorThings.scale.set(0.8, 0.8);
 		colorThings.screenCenter();
 		colorThings.color = 0xFF8900D8;
 		addBehindBar(colorThings);
 
-		backgroundBall = new FlxSprite(0, 0).loadGraphic(Paths.image('loading_screen/bg/desatball'));
+		backgroundBall = new FlxSprite(0, 0).loadGraphic(Paths.image('menus/loading_screen/bg/desatball'));
 		backgroundBall.antialiasing = ClientPrefs.data.antialiasing;
 		backgroundBall.scale.set(0.95, 0.95);
 		backgroundBall.screenCenter();
 		backgroundBall.color = 0xFF8900D8;
 		addBehindBar(backgroundBall);
 
-		var checkers:FlxBackdrop = new FlxBackdrop(Paths.image('loading_screen/checkersbored'));
+		var checkers:FlxBackdrop = new FlxBackdrop(Paths.image('menus/loading_screen/checkersbored'));
 		checkers.antialiasing = ClientPrefs.data.antialiasing;
 		checkers.velocity.x = 160;
 		addBehindBar(checkers);
 
-		var loading = new FlxSprite().loadGraphic(Paths.image('loading_screen/loading'));
+		var loading = new FlxSprite().loadGraphic(Paths.image('menus/loading_screen/loading'));
 		loading.antialiasing = ClientPrefs.data.antialiasing;
 		loading.screenCenter();
 		addBehindBar(loading);
 
 		chop = new FlxSprite(476, 1);
-		chop.frames = Paths.getSparrowAtlas('loading_screen/chop');
+		chop.frames = Paths.getSparrowAtlas('menus/loading_screen/chop');
 		chop.animation.addByPrefix('idle', 'idle', 24, true);
 		chop.animation.addByPrefix('boop', 'boop', 24, true);
 		chop.antialiasing = ClientPrefs.data.antialiasing;
@@ -198,7 +198,7 @@ class LoadingState extends MusicBeatState
 		bg.screenCenter();
 		addBehindBar(bg);
 
-		funkay = new FlxSprite(0, 0).loadGraphic(Paths.image('funkay'));
+		funkay = new FlxSprite(0, 0).loadGraphic(Paths.image('menus/loading_screen/funkay'));
 		funkay.antialiasing = ClientPrefs.data.antialiasing;
 		funkay.setGraphicSize(0, FlxG.height);
 		funkay.updateHitbox();
